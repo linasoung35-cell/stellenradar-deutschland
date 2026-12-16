@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="StellenRadar Deutschland – entdecke Stellenangebote aus ganz Deutschland und finde deinen nächsten Job.">
+  <title>StellenRadar Deutschland – Jobs deutschlandweit finden</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="StellenRadar Deutschland Startseite">
+      <span class="brand-mark">SR</span>
+      <span>StellenRadar <strong>Deutschland</strong></span>
+    </a>
+    <a class="header-link" href="#stellenanzeige">Stelle veröffentlichen</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">DEIN JOB. DEINE MÖGLICHKEITEN.</p>
+        <h1>Finde den Job,<br><span>der zu dir passt.</span></h1>
+        <p class="hero-copy">Entdecke berufliche Möglichkeiten in ganz Deutschland – übersichtlich an einem Ort.</p>
+        <form class="search-panel" id="search-form">
+          <label>
+            <span>Was suchst du?</span>
+            <input id="keyword" type="search" placeholder="Beruf, Tätigkeit oder Stichwort">
+          </label>
+          <label>
+            <span>Wo möchtest du arbeiten?</span>
+            <input id="location" type="search" placeholder="Ort oder deutschlandweit">
+          </label>
+          <button type="submit">Jobs suchen <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-hint">Deutschlandweit · Verschiedene Branchen · Neue Chancen</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="jobs">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">AKTUELLE MÖGLICHKEITEN</p>
+          <h2>Finde deinen nächsten Schritt.</h2>
+        </div>
+        <span class="count" id="result-count">0 Stellen</span>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3>Hier entstehen neue Jobchancen.</h3>
+        <p>Aktuell sind noch keine Stellenanzeigen veröffentlicht. Schau bald wieder vorbei.</p>
+      </div>
+      <div class="job-list" id="job-list" aria-live="polite"></div>
+    </section>
+
+    <section class="employer-section" id="stellenanzeige">
+      <div>
+        <p class="eyebrow">FÜR ARBEITGEBER</p>
+        <h2>Du suchst Verstärkung?</h2>
+        <p>Reiche deine Stellenanzeige zur Prüfung ein. Veröffentlichungen sollen erst nach einer Freigabe online erscheinen.</p>
+      </div>
+      <div class="employer-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <h3>Stellenanzeige einreichen</h3>
+        <p>Das Einreichungsformular wird mit dem geschützten Verwaltungsbereich verbunden, bevor echte Anzeigen angenommen werden.</p>
+        <span class="status-label">Vorbereitung läuft</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">SR</span><span>StellenRadar <strong>Deutschland</strong></span></a>
+    <span>Ein unabhängiges Jobportal für ganz Deutschland.</span>
+  </footer>
+</body>
+</html>
