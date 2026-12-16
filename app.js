@@ -1,18 +1,91 @@
-const searchForm = document.querySelector("#search-form");
-const keywordInput = document.querySelector("#keyword");
-const locationInput = document.querySelector("#location");
+const API = "https://stellenradar-api.lina-soung35.workers.dev";
+const $ = (selector) => document.querySelector(selector);
+let allJobs = [];
+let adminToken = "";
 
-searchForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const keyword = keywordInput.value.trim();
-  const location = locationInput.value.trim();
-  const message = [keyword, location].filter(Boolean).join(" · ");
-  const emptyState = document.querySelector("#empty-state");
-  if (emptyState) {
-    emptyState.querySelector("h3").textContent = "Noch keine passenden Anzeigen vorhanden.";
-    emptyState.querySelector("p").textContent = message
-      ? "Für deine Suche („" + message + "“) sind derzeit noch keine Stellen veröffentlicht."
-      : "Aktuell sind noch keine Stellenanzeigen veröffentlicht. Schau bald wieder vorbei.";
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function renderJobs() {
+  const keyword = $("#keyword").value.trim().toLocaleLowerCase("de");
+  const location = $("#location").value.trim().toLocaleLowerCase("de");
+  const jobs = allJobs.filter(job => {
+    const haystack = [job.title, job.company, job.description, job.work_type].join(" ").toLocaleLowerCase("de");
+    const place = String(job.location || "").toLocaleLowerCase("de");
+    return (!keyword || haystack.includes(keyword)) && (!location || place.includes(location) || place.includes("deutschlandweit"));
+  });
+  $("#result-count").textContent = jobs.length + (jobs.length === 1 ? " Stelle" : " Stellen");
+  $("#empty-state").hidden = jobs.length > 0;
+  $("#empty-state h3").textContent = allJobs.length ? "Keine passenden Anzeigen gefunden." : "Noch keine Stellenanzeigen veröffentlicht.";
+  $("#empty-state p").textContent = allJobs.length ? "Passe deine Suchbegriffe oder den Arbeitsort an." : "Neue Anzeigen erscheinen hier, sobald sie geprüft und freigegeben wurden.";
+  $("#job-list").innerHTML = jobs.map(job => `
+    <article class="job-card">
+      <div class="job-card-top"><span class="job-type">${escapeHtml(job.work_type || "Stellenangebot")}</span><span class="job-date">${job.created_at ? new Date(job.created_at).toLocaleDateString("de-DE") : ""}</span></div>
+      <h3>${escapeHtml(job.title)}</h3><p class="job-company">${escapeHtml(job.company)}</p>
+      <p class="job-location">⌖ ${escapeHtml(job.location)}</p>
+      <p class="job-description">${escapeHtml(job.description)}</p>
+    </article>`).join("");
+}
+async function loadJobs() {
+  try {
+    const response = await fetch(API + "/api/jobs");
+    if (!response.ok) throw new Error("API nicht erreichbar");
+    const data = await response.json();
+    allJobs = Array.isArray(data.jobs) ? data.jobs : [];
+    renderJobs();
+  } catch {
+    $("#result-count").textContent = "Momentan nicht verfügbar";
+    $("#empty-state h3").textContent = "Stellenangebote können gerade nicht geladen werden.";
+    $("#empty-state p").textContent = "Bitte versuche es später erneut.";
   }
-  document.querySelector("#jobs")?.scrollIntoView({ behavior: "smooth" });
+}
+$("#search-form").addEventListener("submit", event => { event.preventDefault(); renderJobs(); $("#jobs").scrollIntoView({behavior:"smooth"}); });
+$("#keyword").addEventListener("input", renderJobs);
+$("#location").addEventListener("input", renderJobs);
+
+$("#submission-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const feedback = $("#submission-feedback");
+  button.disabled = true; feedback.textContent = "Deine Anzeige wird übermittelt …";
+  const body = Object.fromEntries(new FormData(form).entries());
+  try {
+    const response = await fetch(API + "/api/submissions", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Übermittlung fehlgeschlagen.");
+    form.reset(); feedback.textContent = data.message || "Danke! Deine Anzeige wurde zur Prüfung eingereicht.";
+  } catch (error) { feedback.textContent = error.message || "Die Anzeige konnte nicht übermittelt werden. Bitte versuche es später erneut."; }
+  finally { button.disabled = false; }
 });
+
+$("#admin-login").addEventListener("submit", async event => {
+  event.preventDefault();
+  const password = new FormData(event.currentTarget).get("password");
+  const feedback = $("#admin-feedback"); feedback.textContent = "Anmeldung wird geprüft …";
+  try {
+    const response = await fetch(API + "/api/admin/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Anmeldung fehlgeschlagen.");
+    adminToken = data.token; feedback.textContent = "Angemeldet. Offene Anzeigen werden geladen.";
+    await loadSubmissions();
+  } catch (error) { feedback.textContent = error.message; }
+});
+async function loadSubmissions() {
+  const response = await fetch(API + "/api/admin/submissions", {headers:{Authorization:"Bearer " + adminToken}});
+  const data = await response.json();
+  if (!response.ok) { $("#admin-feedback").textContent = data.error || "Fehler beim Laden."; return; }
+  $("#admin-submissions").innerHTML = (data.submissions || []).map(job => `
+    <article class="admin-card"><h4>${escapeHtml(job.title)}</h4><p>${escapeHtml(job.company)} · ${escapeHtml(job.location)}</p><p>${escapeHtml(job.description)}</p>
+    <div class="admin-actions"><button data-id="${escapeHtml(job.id)}" data-status="approved">Freigeben</button><button class="secondary" data-id="${escapeHtml(job.id)}" data-status="rejected">Ablehnen</button></div></article>`).join("") || "<p>Keine offenen Anzeigen.</p>";
+}
+$("#admin-submissions").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-id]"); if (!button) return;
+  button.disabled = true;
+  try {
+    const response = await fetch(API + "/api/admin/jobs/" + encodeURIComponent(button.dataset.id), {method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer " + adminToken},body:JSON.stringify({status:button.dataset.status})});
+    if (!response.ok) throw new Error("Status konnte nicht geändert werden.");
+    await loadSubmissions();
+  } catch (error) { $("#admin-feedback").textContent = error.message; button.disabled = false; }
+});
+loadJobs();
