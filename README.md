@@ -13,3 +13,4 @@ Eigenständiges, deutschlandweites Jobportal.
 - Kostenloser Betrieb als Ziel; keine kostenpflichtigen Dienste oder Zahlungsdaten ohne ausdrückliche Zustimmung.
 - Stellenanzeigen werden erst nach Prüfung/Freigabe veröffentlicht.
 - Keine erfundenen Stellenanzeigen oder Kontaktdaten.
+a
