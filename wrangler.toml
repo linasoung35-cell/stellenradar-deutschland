@@ -8,4 +8,4 @@ database_name = "stellenradar-db"
 database_id = "9d1dd0ab-e905-4e83-a95e-7dd0cb30ab20"
 
 [vars]
-ALLOWED_ORIGIN = "SET_TO_PUBLIC_PORTAL_ORIGIN"
+ALLOWED_ORIGIN = "https://stellenradar-deutschland.pages.dev"
