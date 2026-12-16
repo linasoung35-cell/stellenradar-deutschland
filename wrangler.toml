@@ -1,0 +1,11 @@
+name = "stellenradar-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-16"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "stellenradar-db"
+database_id = "SET_AFTER_CREATING_D1_DATABASE"
+
+[vars]
+ALLOWED_ORIGIN = "SET_TO_PUBLIC_PORTAL_ORIGIN"
