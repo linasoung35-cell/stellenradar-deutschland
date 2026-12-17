@@ -21,9 +21,10 @@ function renderJobs() {
   $("#job-list").innerHTML = jobs.map(job => `
     <article class="job-card">
       <div class="job-card-top"><span class="job-type">${escapeHtml(job.work_type || "Stellenangebot")}</span><span class="job-date">${job.created_at ? new Date(job.created_at).toLocaleDateString("de-DE") : ""}</span></div>
-      <h3>${escapeHtml(job.title)}</h3><p class="job-company">${escapeHtml(job.company)}</p>
+      <h3><a class="job-title-link" href="/stellenangebot/${encodeURIComponent(job.id)}">${escapeHtml(job.title)}</a></h3><p class="job-company">${escapeHtml(job.company)}</p>
       <p class="job-location">⌖ ${escapeHtml(job.location)}</p>
       <p class="job-description">${escapeHtml(job.description)}</p>
+      <p><a class="job-detail-link" href="/stellenangebot/${encodeURIComponent(job.id)}">Stellenangebot öffnen →</a></p>
     </article>`).join("");
 }
 async function loadJobs() {
