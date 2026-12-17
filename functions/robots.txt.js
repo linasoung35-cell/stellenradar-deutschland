@@ -1,5 +1,5 @@
 export async function onRequestGet() {
-  return new Response("User-agent: *\\nAllow: /\\nSitemap: https://stellenradar-deutschland.pages.dev/sitemap.xml\\n", {
+  return new Response("User-agent: *\nAllow: /\nSitemap: https://stellenradar-deutschland.pages.dev/sitemap.xml\n", {
     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" }
   });
 }
