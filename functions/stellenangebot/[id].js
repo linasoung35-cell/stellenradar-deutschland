@@ -1,0 +1,110 @@
+const API = "https://stellenradar-api.lina-soung35.workers.dev";
+
+const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+const safeDate = value => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+};
+
+export async function onRequestGet({ params }) {
+  const id = String(params.id || "");
+  if (!/^[a-f0-9-]{20,40}$/i.test(id)) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
+
+  let job;
+  try {
+    const response = await fetch(API + "/api/jobs");
+    if (!response.ok) throw new Error("API unavailable");
+    const data = await response.json();
+    job = (data.jobs || []).find(item => String(item.id) === id);
+  } catch {
+    return new Response("Stellenangebot momentan nicht verfügbar.", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" }
+    });
+  }
+  if (!job) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
+
+  const base = "https://stellenradar-deutschland.pages.dev";
+  const canonical = base + "/stellenangebot/" + encodeURIComponent(id);
+  const title = String(job.title || "Stellenangebot");
+  const description = String(job.description || "");
+  const posted = safeDate(job.created_at);
+  const remote = /deutschlandweit|home.?office|remote/i.test(String(job.location || "") + " " + String(job.work_type || ""));
+  const employment = /vollzeit/i.test(job.work_type || "") ? "FULL_TIME"
+    : /teilzeit/i.test(job.work_type || "") ? "PART_TIME"
+    : /ausbildung/i.test(job.work_type || "") ? "OTHER"
+    : /praktikum/i.test(job.work_type || "") ? "INTERN"
+    : /minijob/i.test(job.work_type || "") ? "OTHER" : "";
+  const posting = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": title,
+    "description": description,
+    "identifier": { "@type": "PropertyValue", "name": String(job.company || "StellenRadar"), "value": id },
+    ...(posted ? { "datePosted": posted } : {}),
+    "hiringOrganization": { "@type": "Organization", "name": String(job.company || "Arbeitgeber") },
+    "url": canonical,
+    ...(employment ? { "employmentType": employment } : {}),
+    ...(remote ? {
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": { "@type": "Country", "name": "DE" }
+    } : {
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": String(job.location || ""),
+          "addressCountry": "DE"
+        }
+      }
+    })
+  };
+  const jsonLd = JSON.stringify(posting).replace(/</g, "\\u003c");
+  const html = `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${escapeHtml(description.slice(0, 155))}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${canonical}">
+<title>${escapeHtml(title)} | StellenRadar Deutschland</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
+<script type="application/ld+json">${jsonLd}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#183247;background:#f4f7fa}
+header,main,footer{max-width:900px;margin:auto;padding:22px}
+header a,footer a{color:#176b87;text-decoration:none;font-weight:700}
+main{background:white;border-radius:16px;margin:24px auto;padding:clamp(22px,5vw,48px);box-shadow:0 8px 30px #102a4310}
+.tag{display:inline-block;background:#e8f2f5;color:#176b87;padding:5px 12px;border-radius:20px;font-size:14px}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
+.meta{color:#617487}.description{white-space:pre-line;margin-top:28px}
+.back{display:inline-block;margin-top:28px;padding:11px 16px;background:#102a43;color:white;border-radius:8px}
+</style>
+</head>
+<body>
+<header><a href="/">← StellenRadar Deutschland</a></header>
+<main>
+<span class="tag">${escapeHtml(job.work_type || "Stellenangebot")}</span>
+<h1>${escapeHtml(title)}</h1>
+<p class="meta">${escapeHtml(job.company || "")} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>
+<div class="description">${escapeHtml(description)}</div>
+<a class="back" href="/">Weitere Stellenangebote ansehen</a>
+</main>
+<footer>StellenRadar Deutschland · Ein unabhängiges Jobportal für ganz Deutschland.</footer>
+</body>
+</html>`;
+
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "public, max-age=300",
+      "x-content-type-options": "nosniff"
+    }
+  });
+}
