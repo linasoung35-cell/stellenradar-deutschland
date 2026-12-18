@@ -1,19 +1,19 @@
 const API = "https://stellenradar-api.lina-soung35.workers.dev";
 const BASE = "https://stellenradar-deutschland.pages.dev";
-const FALLBACK_JOB_ID = "479ac2a0-3943-4821-9491-6dc7be0c4552";
 
 export async function onRequestGet() {
-  let jobs = [{ id: FALLBACK_JOB_ID }];
+  let jobs = [];
 
-  // Keep the sitemap available even if the jobs API is temporarily unavailable.
+  // Only list jobs returned by the API, which exposes approved listings.
+  // Never publish a placeholder ID that may not resolve to a real job page.
   try {
     const response = await fetch(API + "/api/jobs");
     if (response.ok) {
       const data = await response.json();
-      if (Array.isArray(data.jobs)) jobs = [...jobs, ...data.jobs];
+      if (Array.isArray(data.jobs)) jobs = data.jobs;
     }
   } catch {
-    // The homepage and known listing below are still valid sitemap entries.
+    // Keep the sitemap valid and limited to the homepage during API outages.
   }
 
   const uniqueJobs = [...new Map(
