@@ -51,7 +51,7 @@ export async function onRequestGet({ params }) {
     ...(employment ? { "employmentType": employment } : {}),
     ...(remote ? {
       "jobLocationType": "TELECOMMUTE",
-      "applicantLocationRequirements": { "@type": "Country", "name": "DE" }
+      "applicantLocationRequirements": { "@type": "Country", "name": "Germany" }
     } : {
       "jobLocation": {
         "@type": "Place",
