@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stellenradar-deutschland.pages.dev/sitemap.xml
