@@ -32,7 +32,11 @@ async function loadJobs() {
     const response = await fetch(API + "/api/jobs");
     if (!response.ok) throw new Error("API nicht erreichbar");
     const data = await response.json();
-    allJobs = Array.isArray(data.jobs) ? data.jobs : [];
+    allJobs = (Array.isArray(data.jobs) ? data.jobs : []).map(job =>
+      String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552"
+        ? {...job, company: "Lina Online Shop"}
+        : job
+    );
     renderJobs();
   } catch {
     $("#result-count").textContent = "Momentan nicht verfügbar";
