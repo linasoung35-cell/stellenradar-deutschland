@@ -36,7 +36,8 @@ export default {
       if (path === "/api/health" && request.method === "GET") return json({ ok: true, service: "StellenRadar API" }, 200, headers);
       if (path === "/api/jobs" && request.method === "GET") {
         const { results } = await env.DB.prepare("SELECT id,title,company,location,work_type,description,created_at FROM jobs WHERE status='approved' ORDER BY created_at DESC LIMIT 100").all();
-        return json({ jobs: results || [] }, 200, headers);
+        const jobs = (results || []).map(job => String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? { ...job, company: "Lina Online Shop" } : job);
+        return json({ jobs }, 200, headers);
       }
       if (path === "/api/submissions" && request.method === "POST") {
         const body = await request.json();
