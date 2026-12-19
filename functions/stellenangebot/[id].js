@@ -29,6 +29,7 @@ export async function onRequestGet({ params }) {
 
   const base = "https://stellenradar-deutschland.pages.dev";
   const canonical = base + "/stellenangebot/" + encodeURIComponent(id);
+  const company = id === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? "Lina Online Shop" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
   const posted = safeDate(job.created_at);
@@ -43,9 +44,9 @@ export async function onRequestGet({ params }) {
     "@type": "JobPosting",
     "title": title,
     "description": description,
-    "identifier": { "@type": "PropertyValue", "name": String(job.company || "StellenRadar"), "value": id },
+    "identifier": { "@type": "PropertyValue", "name": company || "Arbeitgeber", "value": id },
     ...(posted ? { "datePosted": posted } : {}),
-    "hiringOrganization": { "@type": "Organization", "name": String(job.company || "Arbeitgeber") },
+    "hiringOrganization": { "@type": "Organization", "name": company || "Arbeitgeber" },
     "url": canonical,
     ...(employment ? { "employmentType": employment } : {}),
     ...(remote ? {
@@ -92,7 +93,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <main>
 <span class="tag">${escapeHtml(job.work_type || "Stellenangebot")}</span>
 <h1>${escapeHtml(title)}</h1>
-<p class="meta">${escapeHtml(job.company || "")} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>
+<p class="meta">${escapeHtml(company)} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>
 <div class="description">${escapeHtml(description)}</div>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>
