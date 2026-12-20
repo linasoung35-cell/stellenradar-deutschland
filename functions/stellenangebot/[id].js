@@ -73,7 +73,7 @@ export async function onRequestGet({ params }) {
 <meta name="description" content="${escapeHtml(description.slice(0, 155))}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
-<title>${escapeHtml(title)} | StellenRadar Deutschland</title>
+<title>${escapeHtml(title.length > 52 ? title.slice(0, 49).trimEnd() + "…" : title)} | StellenRadar</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
