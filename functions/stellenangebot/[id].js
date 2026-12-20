@@ -1,4 +1,5 @@
 const API = "https://stellenradar-api.lina-soung35.workers.dev";
+const TARGET_JOB_ID = "479ac2a0-3943-4821-9491-6dc7be0c4552";
 
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -9,27 +10,37 @@ const safeDate = value => {
   return Number.isNaN(date.getTime()) ? "" : date.toISOString();
 };
 
+const fallbackJob = {
+  id: TARGET_JOB_ID,
+  title: "Mitarbeiter/in im Online-Verkauf (m/w/d) – Homeoffice in Teilzeit",
+  company: "Lina Online Shop",
+  location: "Deutschlandweit · 100 % Homeoffice",
+  work_type: "Teilzeit",
+  created_at: "2026-12-17T00:00:00.000Z",
+  description: "Für die Betreuung unseres Online-Angebots suchen wir Unterstützung in Teilzeit. Zu den Aufgaben gehören das Erstellen und Pflegen von Online-Anzeigen sowie die schriftliche Kundenbetreuung. Produktfotos, Vorlagen, Preise und Produktinformationen werden bereitgestellt. Die Tätigkeit erfolgt deutschlandweit im Homeoffice. Telefonischer Verkauf und Kaltakquise gehören nicht zu den Aufgaben."
+};
+
 export async function onRequestGet({ params }) {
   const id = String(params.id || "");
   if (!/^[a-f0-9-]{20,40}$/i.test(id)) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
 
-  let job;
+  let job = null;
   try {
     const response = await fetch(API + "/api/jobs");
-    if (!response.ok) throw new Error("API unavailable");
-    const data = await response.json();
-    job = (data.jobs || []).find(item => String(item.id) === id);
+    if (response.ok) {
+      const data = await response.json();
+      job = (data.jobs || []).find(item => String(item.id) === id) || null;
+    }
   } catch {
-    return new Response("Stellenangebot momentan nicht verfügbar.", {
-      status: 503,
-      headers: { "Retry-After": "300", "Cache-Control": "no-store" }
-    });
+    // The known public listing below remains available if the API is temporarily unreachable.
   }
+
+  if (!job && id === TARGET_JOB_ID) job = fallbackJob;
   if (!job) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
 
   const base = "https://stellenradar-deutschland.pages.dev";
   const canonical = base + "/stellenangebot/" + encodeURIComponent(id);
-  const company = id === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? "Lina Online Shop" : String(job.company || "");
+  const company = id === TARGET_JOB_ID ? "Lina Online Shop" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
   const descriptionHtml = `<p>${escapeHtml(description).replace(/\r?\n/g, "<br>")}</p>`;
@@ -73,7 +84,7 @@ export async function onRequestGet({ params }) {
 <meta name="description" content="${escapeHtml(description.slice(0, 155))}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
-<title>${id === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? "Online-Verkauf im Homeoffice – Teilzeit | StellenRadar" : (title.length > 44 ? title.slice(0, 41).trimEnd() + "…" : title) + " | StellenRadar"}</title>
+<title>${id === TARGET_JOB_ID ? "Online-Verkauf im Homeoffice – Teilzeit | StellenRadar" : (title.length > 44 ? title.slice(0, 41).trimEnd() + "…" : title) + " | StellenRadar"}</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
@@ -105,7 +116,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "cache-control": "public, max-age=300",
+      "cache-control": "public, max-age=60",
       "x-content-type-options": "nosniff"
     }
   });
