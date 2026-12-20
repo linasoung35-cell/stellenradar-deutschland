@@ -1,0 +1,46 @@
+name: Google Indexing API
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Öffentliche JobPosting-URL"
+        required: true
+        default: "https://stellenradar-deutschland.pages.dev/stellenangebot/479ac2a0-3943-4821-9491-6dc7be0c4552"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  notify-google:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Google access token
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/indexing
+
+      - name: Notify Google about the job URL
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          JOB_URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
+            --request POST \
+            --header "Authorization: Bearer $ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$(jq -n --arg url "$JOB_URL" '{url: $url, type: "URL_UPDATED"}')" \
+            "https://indexing.googleapis.com/v3/urlNotifications:publish")"
+          cat "$response_file"
+          echo
+          if [ "$status" != "200" ]; then
+            echo "Google Indexing API returned HTTP $status"
+            exit 1
+          fi
+          echo "Google accepted the URL_UPDATED notification (HTTP 200). This is not a guarantee of indexing."
