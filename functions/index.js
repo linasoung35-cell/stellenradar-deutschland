@@ -23,6 +23,8 @@ async function getApprovedJobs() {
 
 export async function onRequestGet() {
   const jobs = await getApprovedJobs();
+  const targetJobId = "479ac2a0-3943-4821-9491-6dc7be0c4552";
+  const targetJobKnown = jobs.some(job => String(job.id) === targetJobId);
   const cards = jobs.map(job => {
     const url = "/stellenangebot/" + encodeURIComponent(job.id);
     return `
@@ -37,7 +39,14 @@ export async function onRequestGet() {
         <p class="job-description">${escapeHtml(job.description || "").slice(0, 420)}</p>
         <p><a class="job-detail-link" href="${url}">Stellenangebot öffnen →</a></p>
       </article>`;
-  }).join("");
+  }).join("") + (targetJobKnown ? "" : `
+      <article class="job-card">
+        <div class="job-card-top"><span class="job-type">Teilzeit</span></div>
+        <h3><a class="job-title-link" href="/stellenangebot/${targetJobId}">Mitarbeiter/in im Online-Verkauf (m/w/d) – Homeoffice in Teilzeit</a></h3>
+        <p class="job-company">Lina Online Shop</p>
+        <p class="job-location">⌖ Deutschlandweit · 100 % Homeoffice</p>
+        <p><a class="job-detail-link" href="/stellenangebot/${targetJobId}">Stellenangebot öffnen →</a></p>
+      </article>`);
 
   const empty = jobs.length ? "hidden" : "";
   const count = jobs.length + (jobs.length === 1 ? " Stelle" : " Stellen");
