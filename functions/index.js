@@ -48,8 +48,9 @@ export async function onRequestGet() {
         <p><a class="job-detail-link" href="/stellenangebot/${targetJobId}">Stellenangebot öffnen →</a></p>
       </article>`);
 
-  const empty = jobs.length ? "hidden" : "";
-  const count = jobs.length + (jobs.length === 1 ? " Stelle" : " Stellen");
+  const displayCount = jobs.length + (targetJobKnown ? 0 : 1);
+  const empty = displayCount ? "hidden" : "";
+  const count = displayCount + (displayCount === 1 ? " Stelle" : " Stellen");
   const html = `<!doctype html>
 <html lang="de">
 <head>
