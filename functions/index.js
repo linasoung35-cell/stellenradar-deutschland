@@ -47,7 +47,7 @@ export async function onRequestGet() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
-  <meta name="description" content="Finde aktuelle Stellenangebote in ganz Deutschland. Entdecke Vollzeit-, Teilzeit- und Homeoffice-Jobs oder reiche als Arbeitgeber kostenlos eine Stellenanzeige ein.">
+  <meta name="description" content="Finde aktuelle Jobs in Deutschland: Vollzeit, Teilzeit und Homeoffice. Entdecke Stellenangebote und neue berufliche Chancen.">
   <meta name="google-site-verification" content="jj20OO47ENdqwkEz5pi2VDRl1YwbwQNlv03bkIL054g">
   <meta name="robots" content="index,follow">
   <title>StellenRadar Deutschland – aktuelle Jobs deutschlandweit</title>
