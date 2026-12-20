@@ -32,6 +32,7 @@ export async function onRequestGet({ params }) {
   const company = id === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? "Lina Online Shop" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
+  const descriptionHtml = `<p>${escapeHtml(description).replace(/\r?\n/g, "<br>")}</p>`;
   const posted = safeDate(job.created_at);
   const remote = /deutschlandweit|home.?office|remote/i.test(String(job.location || "") + " " + String(job.work_type || ""));
   const employment = /vollzeit/i.test(job.work_type || "") ? "FULL_TIME"
@@ -43,7 +44,7 @@ export async function onRequestGet({ params }) {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     "title": title,
-    "description": description,
+    "description": descriptionHtml,
     "identifier": { "@type": "PropertyValue", "name": company || "Arbeitgeber", "value": id },
     ...(posted ? { "datePosted": posted } : {}),
     "hiringOrganization": { "@type": "Organization", "name": company || "Arbeitgeber" },
