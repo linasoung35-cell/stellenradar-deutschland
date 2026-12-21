@@ -2,7 +2,7 @@ const json = (data, status = 200, extraHeaders = {}) => new Response(JSON.string
 const text = (value, max = 500) => String(value ?? "").trim().slice(0, max);
 const validPagePath = value => {
   const path = text(value, 120);
-  return path === "/" || /^\\/stellenangebot\\/[a-f0-9-]{20,40}$/i.test(path) ? path : "";
+  return path === "/" || /^\/stellenangebot\/[a-f0-9-]{20,40}$/i.test(path) ? path : "";
 };
 async function ensureAnalytics(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS page_views (
