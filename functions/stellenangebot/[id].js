@@ -88,7 +88,7 @@ export async function onRequestGet({ params }) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
-<script type="application/ld+json">${jsonLd}</script>
+<script type="application/ld+json">${jsonLd}</script>\n<script src="/counter.js" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#183247;background:#f4f7fa}
 header,main,footer{max-width:900px;margin:auto;padding:22px}
