@@ -32,7 +32,7 @@ export async function onRequestGet({ params }) {
       job = (data.jobs || []).find(item => String(item.id) === id) || null;
     }
   } catch {
-    // The known public listing below remains available if the API is temporarily unreachable.
+    // Keep the known public listing available if the API is temporarily unreachable.
   }
 
   if (!job && id === TARGET_JOB_ID) job = fallbackJob;
@@ -100,7 +100,6 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 .application-box{margin-top:32px;padding:24px;border:1px solid #d8e5ec;border-radius:14px;background:#f6fafc}
 .application-box h2{margin:0 0 8px;font-size:24px}.application-box p{margin:8px 0}
 .apply-button{display:inline-block;margin:12px 0;padding:13px 20px;background:#176b87;color:white;text-decoration:none;font-weight:700;border-radius:9px}
-.application-email{font-size:14px;color:#526779}.application-email a{color:#176b87;font-weight:700}
 .back{display:inline-block;margin-top:28px;padding:11px 16px;background:#102a43;color:white;border-radius:8px}
 </style>
 </head>
@@ -115,7 +114,6 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
   <h2 id="application-heading">Jetzt bewerben</h2>
   <p>Du hast Interesse an dieser Stelle? Dann sende deine kurze schriftliche Vorstellung direkt per E-Mail.</p>
   <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=Bewerbung%3A%20Mitarbeiter%2Fin%20im%20Online-Verkauf%20%28m%2Fw%2Fd%29&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Stellenangebot%20%22Mitarbeiter%2Fin%20im%20Online-Verkauf%20%28m%2Fw%2Fd%29%22.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
-  <p class="application-email">Bewerbung an: <a href="mailto:Lina.soung35@gmail.com">Lina.soung35@gmail.com</a></p>
 </section>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>
