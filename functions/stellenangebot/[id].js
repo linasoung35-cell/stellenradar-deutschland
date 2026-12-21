@@ -13,7 +13,7 @@ const safeDate = value => {
 const fallbackJob = {
   id: TARGET_JOB_ID,
   title: "Mitarbeiter/in im Online-Verkauf (m/w/d) – Homeoffice in Teilzeit",
-  company: "Lina Online Shop",
+  company: "StellenRadar Deutschland",
   location: "Deutschlandweit · 100 % Homeoffice",
   work_type: "Teilzeit",
   created_at: "2026-12-17T00:00:00.000Z",
@@ -40,7 +40,7 @@ export async function onRequestGet({ params }) {
 
   const base = "https://stellenradar-deutschland.pages.dev";
   const canonical = base + "/stellenangebot/" + encodeURIComponent(id);
-  const company = id === TARGET_JOB_ID ? "Lina Online Shop" : String(job.company || "");
+  const company = id === TARGET_JOB_ID ? "StellenRadar Deutschland" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
   const descriptionHtml = `<p>${escapeHtml(description).replace(/\r?\n/g, "<br>")}</p>`;
@@ -88,7 +88,7 @@ export async function onRequestGet({ params }) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
-<script type="application/ld+json">${jsonLd}</script>
+<script type="application/ld+json">${jsonLd}</script>\n<script src="/counter.js" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#183247;background:#f4f7fa}
 header,main,footer{max-width:900px;margin:auto;padding:22px}
@@ -96,7 +96,7 @@ header a,footer a{color:#176b87;text-decoration:none;font-weight:700}
 main{background:white;border-radius:16px;margin:24px auto;padding:clamp(22px,5vw,48px);box-shadow:0 8px 30px #102a4310}
 .tag{display:inline-block;background:#e8f2f5;color:#176b87;padding:5px 12px;border-radius:20px;font-size:14px}
 h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
-.meta{color:#617487}.description{white-space:pre-line;margin-top:28px}
+.meta{color:#617487}.visitor-count{font-size:13px;color:#617487;margin:8px 0 0}.description{white-space:pre-line;margin-top:28px}
 .back{display:inline-block;margin-top:28px;padding:11px 16px;background:#102a43;color:white;border-radius:8px}
 </style>
 </head>
@@ -105,7 +105,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <main>
 <span class="tag">${escapeHtml(job.work_type || "Stellenangebot")}</span>
 <h1>${escapeHtml(title)}</h1>
-<p class="meta">${escapeHtml(company)} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>
+<p class="meta">${escapeHtml(company)} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>\n<p id="visitor-counter" class="visitor-count" aria-live="polite">Besucher werden geladen …</p>
 <div class="description">${escapeHtml(description)}</div>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>

@@ -15,7 +15,7 @@ async function getApprovedJobs() {
     const response = await fetch(API + "/api/jobs");
     if (!response.ok) return [];
     const data = await response.json();
-    return Array.isArray(data.jobs) ? data.jobs.filter(job => job && job.id).map(job => String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? { ...job, company: "Lina Online Shop" } : job) : [];
+    return Array.isArray(data.jobs) ? data.jobs.filter(job => job && job.id).map(job => String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? { ...job, company: "StellenRadar Deutschland" } : job) : [];
   } catch {
     return [];
   }
@@ -43,7 +43,7 @@ export async function onRequestGet() {
       <article class="job-card">
         <div class="job-card-top"><span class="job-type">Teilzeit</span></div>
         <h3><a class="job-title-link" href="/stellenangebot/${targetJobId}">Mitarbeiter/in im Online-Verkauf (m/w/d) – Homeoffice in Teilzeit</a></h3>
-        <p class="job-company">Lina Online Shop</p>
+        <p class="job-company">StellenRadar Deutschland</p>
         <p class="job-location">⌖ Deutschlandweit · 100 % Homeoffice</p>
         <p><a class="job-detail-link" href="/stellenangebot/${targetJobId}">Stellenangebot öffnen →</a></p>
       </article>`);
@@ -63,7 +63,7 @@ export async function onRequestGet() {
   <title>StellenRadar Deutschland – aktuelle Jobs deutschlandweit</title>
   <link rel="canonical" href="${BASE}/">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <script src="/app.js" defer></script>\n  <script src="/counter.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -89,7 +89,7 @@ export async function onRequestGet() {
     <section class="content-section" id="jobs">
       <div class="section-heading">
         <div><p class="eyebrow dark">AKTUELLE MÖGLICHKEITEN</p><h2>Finde deinen nächsten Schritt.</h2></div>
-        <span class="count" id="result-count">${count}</span>
+        <span class="count" id="result-count">${count}</span>\n        <span id="visitor-counter" class="visitor-count" aria-live="polite">Besucher werden geladen …</span>
       </div>
       <div class="empty-state" id="empty-state" ${empty}>
         <div class="empty-icon" aria-hidden="true">⌕</div>

@@ -22,3 +22,4 @@
 .job-description{white-space:pre-wrap;line-height:1.6;font-size:14px;color:#42596b}
 .admin-actions{display:flex;gap:9px;margin-top:12px}.admin-actions .secondary{background:#697b89}
 @media(max-width:700px){.admin-section{padding:0 18px 40px}.form-card,.admin-details{padding:18px}.admin-login{align-items:stretch;flex-direction:column}.admin-login button{min-height:44px}}
+\n.visitor-count{font-size:12px;color:var(--muted);margin:8px 0 0}\n
