@@ -89,7 +89,7 @@ export async function onRequestGet() {
     <section class="content-section" id="jobs">
       <div class="section-heading">
         <div><p class="eyebrow dark">AKTUELLE MÖGLICHKEITEN</p><h2>Finde deinen nächsten Schritt.</h2></div>
-        <span class="count" id="result-count">${count}</span>
+        <span class="count" id="result-count">${count}</span>\n        <span id="visitor-counter" class="visitor-count" aria-live="polite">Besucher werden geladen …</span>
       </div>
       <div class="empty-state" id="empty-state" ${empty}>
         <div class="empty-icon" aria-hidden="true">⌕</div>
