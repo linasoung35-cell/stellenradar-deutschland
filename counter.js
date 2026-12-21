@@ -2,7 +2,7 @@
   const API = "https://stellenradar-api.lina-soung35.workers.dev";
   const path = location.pathname === "/"
     ? "/"
-    : (/^\\/stellenangebot\\/[a-f0-9-]{20,40}$/i.test(location.pathname) ? location.pathname : "");
+    : (/^\/stellenangebot\/[a-f0-9-]{20,40}$/i.test(location.pathname) ? location.pathname : "");
   if (!path) return;
 
   let visitorId = "";
