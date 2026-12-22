@@ -235,7 +235,7 @@ export async function onRequestGet({ params }) {
 <meta name="description" content="${escapeHtml(description.slice(0, 155))}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
-<title>${id === TARGET_JOB_ID ? "Online-Verkauf im Homeoffice – Teilzeit | StellenRadar" : (title.length > 44 ? title.slice(0, 41).trimEnd() + "…" : title) + " | StellenRadar"}</title>
+<title>${id === TARGET_JOB_ID ? title + " | StellenRadar Deutschland" : (title.length > 60 ? title.slice(0, 57).trimEnd() + "…" : title) + " | StellenRadar Deutschland"}</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
