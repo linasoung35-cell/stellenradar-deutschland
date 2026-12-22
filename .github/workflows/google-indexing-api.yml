@@ -40,9 +40,7 @@ jobs:
             urls="$MANUAL_URL"
           else
             urls="$(printf '%s\n' \
-              'https://stellenradar-deutschland.pages.dev/stellenangebot/479ac2a0-3943-4821-9491-6dc7be0c4552' \
-              'https://stellenradar-deutschland.pages.dev/stellenangebot/6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042' \
-              'https://stellenradar-deutschland.pages.dev/stellenangebot/a8d4c271-5f39-4b62-8e10-7c9a2d6f4351')"
+              'https://stellenradar-deutschland.pages.dev/stellenangebot/479ac2a0-3943-4821-9491-6dc7be0c4552')"
           fi
 
           while IFS= read -r JOB_URL; do
