@@ -10,14 +10,72 @@ const safeDate = value => {
   return Number.isNaN(date.getTime()) ? "" : date.toISOString();
 };
 
-const fallbackJob = {
+const replacementJob = {
   id: TARGET_JOB_ID,
-  title: "Mitarbeiter/in im Online-Verkauf (m/w/d) – Homeoffice in Teilzeit",
+  title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
   company: "StellenRadar Deutschland",
   location: "Deutschlandweit · 100 % Homeoffice",
-  work_type: "Teilzeit",
-  created_at: "2026-12-17T00:00:00.000Z",
-  description: "Für die Betreuung unseres Online-Angebots suchen wir Unterstützung in Teilzeit. Zu den Aufgaben gehören das Erstellen und Pflegen von Online-Anzeigen sowie die schriftliche Kundenbetreuung. Produktfotos, Vorlagen, Preise und Produktinformationen werden bereitgestellt. Die Tätigkeit erfolgt deutschlandweit im Homeoffice. Telefonischer Verkauf und Kaltakquise gehören nicht zu den Aufgaben."
+  work_type: "Minijob",
+  created_at: "2026-12-22T00:00:00.000Z",
+  description: `# Mitarbeiterin für Online-Verkauf und Kundenbetreuung gesucht
+100 % Homeoffice | Minijob | Deutschlandweit | Flexible Zeiteinteilung
+
+Du möchtest von zu Hause arbeiten und suchst eine verständliche Tätigkeit, die sich flexibel in deinen Alltag einbauen lässt? Dann könnte diese Stelle gut zu dir passen.
+
+Ich suche für mein bestehendes Einzelhandels- und Online-Geschäft eine freundliche und zuverlässige Mitarbeiterin. Ich verkaufe hochwertige Premium-Haushaltsgeräte und habe mir über viele Jahre eine Kundenbasis sowie eine Community mit fast 60.000 Followern aufgebaut.
+
+## Was machst du bei dieser Arbeit?
+
+Du stellst vorbereitete Verkaufsanzeigen online und beantwortest schriftliche Nachrichten von Menschen, die sich für die Produkte interessieren.
+
+Deine Aufgaben:
+- Fertige Verkaufsanzeigen auf Kleinanzeigen veröffentlichen
+- Nachrichten von Interessenten lesen und beantworten
+- Einfache Fragen zu den angebotenen Geräten beantworten
+- Interessenten freundlich informieren und beim Kauf begleiten
+- Neue Nachrichten regelmäßig und zeitnah bearbeiten
+
+## Du bekommst alles von mir vorbereitet
+
+Du erhältst die fertigen Texte, Produktfotos, Preise und Produktinformationen. Du musst keine eigenen Anzeigen entwerfen und keine Produkte recherchieren.
+
+Du kaufst keine Waren ein und musst nichts lagern, verpacken oder versenden. Um Verpackung, Versand und die gesamte Logistik kümmere ich mich selbst.
+
+## Deine Vergütung
+
+- 603 € garantierte monatliche Festvergütung auf Minijob-Basis
+- Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf
+- Bei langfristiger Zusammenarbeit ist perspektivisch eine Erhöhung der monatlichen Festvergütung auf bis zu 1.500 € möglich
+
+Die genauen Arbeitszeiten und Provisionsbedingungen werden vor Beginn gemeinsam und schriftlich festgelegt.
+
+## Das erwartet dich
+
+- 100 % Homeoffice – deutschlandweit
+- Flexible Zeiteinteilung ohne feste Schichten
+- Keine Telefonate und keine Kaltakquise
+- Keine vorgeschriebene Verkaufsquote
+- Keine eigenen Investitionskosten
+- Verständliche Einarbeitung per E-Mail
+- Auch für Quereinsteigerinnen geeignet
+- Ein kurzer, unverbindlicher Probelauf ist möglich
+
+## Was solltest du mitbringen?
+
+- Du bist mindestens 18 Jahre alt.
+- Du kannst gut Deutsch schreiben.
+- Du bist freundlich und zuverlässig.
+- Du arbeitest selbstständig und sorgfältig.
+- Du hast ein Smartphone, Tablet oder einen Computer mit Internetzugang.
+
+Erfahrung im Online-Verkauf ist hilfreich, aber keine Voraussetzung. Wichtig ist, dass du gerne schriftlich mit Menschen kommunizierst und zuverlässig mit Nachrichten umgehst.
+
+## Interesse?
+
+Dann freue ich mich auf deine Nachricht. Schreib mir gerne ein paar kurze Sätze über dich und warum dich die Tätigkeit interessiert.
+
+Herzliche Grüße
+Lina`
 };
 
 export async function onRequestGet({ params }) {
@@ -35,7 +93,7 @@ export async function onRequestGet({ params }) {
     // Keep the known public listing available if the API is temporarily unreachable.
   }
 
-  if (!job && id === TARGET_JOB_ID) job = fallbackJob;
+  if (id === TARGET_JOB_ID) job = { ...(job || {}), ...replacementJob };
   if (!job) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
 
   const base = "https://stellenradar-deutschland.pages.dev";
@@ -113,7 +171,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <section class="application-box" aria-labelledby="application-heading">
   <h2 id="application-heading">Jetzt bewerben</h2>
   <p>Du hast Interesse an dieser Stelle? Dann sende deine kurze schriftliche Vorstellung direkt per E-Mail.</p>
-  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=Bewerbung%3A%20Mitarbeiter%2Fin%20im%20Online-Verkauf%20%28m%2Fw%2Fd%29&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Stellenangebot%20%22Mitarbeiter%2Fin%20im%20Online-Verkauf%20%28m%2Fw%2Fd%29%22.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
+  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=Bewerbung%3A%20Mitarbeiterin%20Online-Verkauf%20und%20Kundenbetreuung&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20Mitarbeiterin%20f%C3%BCr%20Online-Verkauf%20und%20Kundenbetreuung.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
 </section>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>
