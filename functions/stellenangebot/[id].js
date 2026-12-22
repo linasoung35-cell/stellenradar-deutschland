@@ -264,7 +264,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <section class="application-box" aria-labelledby="application-heading">
   <h2 id="application-heading">Jetzt bewerben</h2>
   <p>Du hast Interesse an dieser Stelle? Dann sende deine kurze schriftliche Vorstellung direkt per E-Mail.</p>
-  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=${encodeURIComponent("Bewerbung: ")}${encodeURIComponent("${title}")}&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20ausgeschriebene%20Stelle.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
+  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=${encodeURIComponent("Bewerbung: " + title)}&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20ausgeschriebene%20Stelle.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
 </section>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>
