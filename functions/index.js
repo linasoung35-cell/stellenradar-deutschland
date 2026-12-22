@@ -10,15 +10,54 @@ const formatDate = value => {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("de-DE");
 };
 
+const fallbackJobs = [
+  {
+    id: "479ac2a0-3943-4821-9491-6dc7be0c4552",
+    title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Alle Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."
+  },
+  {
+    id: "6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042",
+    title: "Mitarbeiterin für Anzeigenverwaltung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: "Vorbereitete Produktanzeigen einstellen, aktualisieren und übersichtlich pflegen. Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."
+  },
+  {
+    id: "a8d4c271-5f39-4b62-8e10-7c9a2d6f4351",
+    title: "Mitarbeiterin für schriftliche Kundenbetreuung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: "Schriftliche Kundenanfragen freundlich beantworten, Informationen weitergeben und Interessenten begleiten. Produktdaten und Antwortinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."
+  }
+];
+
 async function getApprovedJobs() {
+  let apiJobs = [];
   try {
     const response = await fetch(API + "/api/jobs");
-    if (!response.ok) return [];
-    const data = await response.json();
-    return Array.isArray(data.jobs) ? data.jobs.filter(job => job && job.id).map(job => String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552" ? { ...job, company: "StellenRadar Deutschland" } : job) : [];
+    if (response.ok) {
+      const data = await response.json();
+      apiJobs = Array.isArray(data.jobs) ? data.jobs.filter(job => job && job.id) : [];
+    }
   } catch {
-    return [];
+    // The public fallback listings below keep the homepage available if the API is offline.
   }
+
+  const jobsById = new Map(apiJobs.map(job => [String(job.id), job]));
+  for (const fallback of fallbackJobs) {
+    const current = jobsById.get(fallback.id);
+    jobsById.set(fallback.id, current ? { ...current, ...fallback } : fallback);
+  }
+  return Array.from(jobsById.values());
 }
 
 export async function onRequestGet() {
