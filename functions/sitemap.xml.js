@@ -7,7 +7,7 @@ const XML = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>${BASE}/stellenangebot/479ac2a0-3943-4821-9491-6dc7be0c4552</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>`;
 
