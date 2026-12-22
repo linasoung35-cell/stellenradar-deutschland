@@ -17,60 +17,60 @@ const replacementJob = {
   location: "Deutschlandweit · 100 % Homeoffice",
   work_type: "Minijob",
   created_at: "2026-12-22T00:00:00.000Z",
-  description: `# Mitarbeiterin für Online-Verkauf und Kundenbetreuung gesucht
+  description: `Mitarbeiterin für Online-Verkauf und Kundenbetreuung gesucht
 100 % Homeoffice | Minijob | Deutschlandweit | Flexible Zeiteinteilung
 
 Du möchtest von zu Hause arbeiten und suchst eine verständliche Tätigkeit, die sich flexibel in deinen Alltag einbauen lässt? Dann könnte diese Stelle gut zu dir passen.
 
 Ich suche für mein bestehendes Einzelhandels- und Online-Geschäft eine freundliche und zuverlässige Mitarbeiterin. Ich verkaufe hochwertige Premium-Haushaltsgeräte und habe mir über viele Jahre eine Kundenbasis sowie eine Community mit fast 60.000 Followern aufgebaut.
 
-## Was machst du bei dieser Arbeit?
+Was machst du bei dieser Arbeit?
 
 Du stellst vorbereitete Verkaufsanzeigen online und beantwortest schriftliche Nachrichten von Menschen, die sich für die Produkte interessieren.
 
 Deine Aufgaben:
-- Fertige Verkaufsanzeigen auf Kleinanzeigen veröffentlichen
-- Nachrichten von Interessenten lesen und beantworten
-- Einfache Fragen zu den angebotenen Geräten beantworten
-- Interessenten freundlich informieren und beim Kauf begleiten
-- Neue Nachrichten regelmäßig und zeitnah bearbeiten
+• Fertige Verkaufsanzeigen auf Kleinanzeigen veröffentlichen
+• Nachrichten von Interessenten lesen und beantworten
+• Einfache Fragen zu den angebotenen Geräten beantworten
+• Interessenten freundlich informieren und beim Kauf begleiten
+• Neue Nachrichten regelmäßig und zeitnah bearbeiten
 
-## Du bekommst alles von mir vorbereitet
+Du bekommst alles von mir vorbereitet
 
 Du erhältst die fertigen Texte, Produktfotos, Preise und Produktinformationen. Du musst keine eigenen Anzeigen entwerfen und keine Produkte recherchieren.
 
 Du kaufst keine Waren ein und musst nichts lagern, verpacken oder versenden. Um Verpackung, Versand und die gesamte Logistik kümmere ich mich selbst.
 
-## Deine Vergütung
+Deine Vergütung
 
-- 603 € garantierte monatliche Festvergütung auf Minijob-Basis
-- Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf
-- Bei langfristiger Zusammenarbeit ist perspektivisch eine Erhöhung der monatlichen Festvergütung auf bis zu 1.500 € möglich
+• 603 € garantierte monatliche Festvergütung auf Minijob-Basis
+• Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf
+• Bei langfristiger Zusammenarbeit ist perspektivisch eine Erhöhung der monatlichen Festvergütung auf bis zu 1.500 € möglich
 
 Die genauen Arbeitszeiten und Provisionsbedingungen werden vor Beginn gemeinsam und schriftlich festgelegt.
 
-## Das erwartet dich
+Das erwartet dich
 
-- 100 % Homeoffice – deutschlandweit
-- Flexible Zeiteinteilung ohne feste Schichten
-- Keine Telefonate und keine Kaltakquise
-- Keine vorgeschriebene Verkaufsquote
-- Keine eigenen Investitionskosten
-- Verständliche Einarbeitung per E-Mail
-- Auch für Quereinsteigerinnen geeignet
-- Ein kurzer, unverbindlicher Probelauf ist möglich
+• 100 % Homeoffice – deutschlandweit
+• Flexible Zeiteinteilung ohne feste Schichten
+• Keine Telefonate und keine Kaltakquise
+• Keine vorgeschriebene Verkaufsquote
+• Keine eigenen Investitionskosten
+• Verständliche Einarbeitung per E-Mail
+• Auch für Quereinsteigerinnen geeignet
+• Ein kurzer, unverbindlicher Probelauf ist möglich
 
-## Was solltest du mitbringen?
+Was solltest du mitbringen?
 
-- Du bist mindestens 18 Jahre alt.
-- Du kannst gut Deutsch schreiben.
-- Du bist freundlich und zuverlässig.
-- Du arbeitest selbstständig und sorgfältig.
-- Du hast ein Smartphone, Tablet oder einen Computer mit Internetzugang.
+• Du bist mindestens 18 Jahre alt.
+• Du kannst gut Deutsch schreiben.
+• Du bist freundlich und zuverlässig.
+• Du arbeitest selbstständig und sorgfältig.
+• Du hast ein Smartphone, Tablet oder einen Computer mit Internetzugang.
 
 Erfahrung im Online-Verkauf ist hilfreich, aber keine Voraussetzung. Wichtig ist, dass du gerne schriftlich mit Menschen kommunizierst und zuverlässig mit Nachrichten umgehst.
 
-## Interesse?
+Interesse?
 
 Dann freue ich mich auf deine Nachricht. Schreib mir gerne ein paar kurze Sätze über dich und warum dich die Tätigkeit interessiert.
 
