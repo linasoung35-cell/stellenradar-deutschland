@@ -44,6 +44,12 @@ async function loadJobs() {
           }
         : job
     );
+    const additionalJobs = [
+      {id:"6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042",title:"Mitarbeiterin für Anzeigenverwaltung (Minijob im Homeoffice)",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",created_at:"2026-12-22T00:00:00.000Z",description:"Vorbereitete Produktanzeigen online stellen, aktualisieren und übersichtlich pflegen. Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."},
+      {id:"a8d4c271-5f39-4b62-8e10-7c9a2d6f4351",title:"Mitarbeiterin für schriftliche Kundenbetreuung (Minijob im Homeoffice)",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",created_at:"2026-12-22T00:00:00.000Z",description:"Schriftliche Kundenanfragen freundlich beantworten, Informationen weitergeben und Interessenten begleiten. Produktdaten und Antwortinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."}
+    ];
+    const existingIds = new Set(allJobs.map(job => String(job.id)));
+    allJobs.push(...additionalJobs.filter(job => !existingIds.has(job.id)));
     renderJobs();
   } catch {
     $("#result-count").textContent = "Momentan nicht verfügbar";
