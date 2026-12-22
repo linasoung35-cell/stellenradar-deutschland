@@ -34,7 +34,14 @@ async function loadJobs() {
     const data = await response.json();
     allJobs = (Array.isArray(data.jobs) ? data.jobs : []).map(job =>
       String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552"
-        ? {...job, company: "StellenRadar Deutschland"}
+        ? {
+            ...job,
+            title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
+            company: "StellenRadar Deutschland",
+            location: "Deutschlandweit · 100 % Homeoffice",
+            work_type: "Minijob",
+            description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Alle Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."
+          }
         : job
     );
     renderJobs();
