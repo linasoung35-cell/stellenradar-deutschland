@@ -10,6 +10,98 @@ const safeDate = value => {
   return Number.isNaN(date.getTime()) ? "" : date.toISOString();
 };
 
+const additionalJobs = {
+  "6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042": {
+    id: "6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042",
+    title: "Mitarbeiterin für Anzeigenverwaltung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: `Mitarbeiterin für Anzeigenverwaltung gesucht
+100 % Homeoffice | Minijob | Deutschlandweit | Flexible Zeiteinteilung
+
+Du arbeitest gerne sorgfältig am Smartphone oder Computer und behältst den Überblick? Für mein bestehendes Einzelhandels- und Online-Geschäft suche ich Unterstützung bei der Verwaltung vorbereiteter Produktanzeigen.
+
+Deine Aufgaben:
+• Fertige Produktanzeigen auf Kleinanzeigen einstellen
+• Bestehende Anzeigen auf Aktualität prüfen
+• Texte, Preise und Verfügbarkeitsangaben nach meinen Vorgaben aktualisieren
+• Fotos und Produktinformationen den passenden Anzeigen zuordnen
+• Anzeigen übersichtlich pflegen und Rückfragen intern weitergeben
+
+Du erhältst alle Texte, Fotos, Preise und Produktinformationen von mir. Du musst keine Produkte recherchieren und keine eigenen Werbetexte erstellen. Kundenkommunikation und Verkaufsabwicklung sind nicht der Schwerpunkt dieser Stelle.
+
+Vergütung:
+• 603 € garantierte monatliche Festvergütung auf Minijob-Basis
+• Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf, der deiner Anzeigenbetreuung zugeordnet ist
+• Bei langfristiger Zusammenarbeit ist perspektivisch eine Erhöhung der monatlichen Festvergütung auf bis zu 1.500 € möglich
+
+Die genaue Zuordnung von Verkäufen, Arbeitszeiten und Provisionsbedingungen wird vor Beginn gemeinsam schriftlich festgelegt.
+
+Das bieten wir:
+• 100 % Homeoffice, deutschlandweit
+• Flexible Zeiteinteilung
+• Keine Telefonate und keine Kaltakquise
+• Keine eigenen Investitionskosten
+• Einarbeitung mit vorbereiteten Unterlagen
+• Auch für Quereinsteigerinnen geeignet
+
+Das solltest du mitbringen:
+• Mindestens 18 Jahre
+• Gute Deutschkenntnisse in Wort und Schrift
+• Sorgfältige, zuverlässige und selbstständige Arbeitsweise
+• Smartphone, Tablet oder Computer mit Internetzugang
+
+Interesse? Dann sende eine kurze Vorstellung per E-Mail an Lina.soung35@gmail.com.`
+  },
+  "a8d4c271-5f39-4b62-8e10-7c9a2d6f4351": {
+    id: "a8d4c271-5f39-4b62-8e10-7c9a2d6f4351",
+    title: "Mitarbeiterin für schriftliche Kundenbetreuung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: `Mitarbeiterin für schriftliche Kundenbetreuung gesucht
+100 % Homeoffice | Minijob | Deutschlandweit | Flexible Zeiteinteilung
+
+Du schreibst gerne freundlich mit Menschen und beantwortest Fragen verständlich? Für mein bestehendes Einzelhandels- und Online-Geschäft suche ich eine zuverlässige Mitarbeiterin für die schriftliche Betreuung von Interessenten und Kunden.
+
+Deine Aufgaben:
+• Eingehende Nachrichten von Interessenten lesen und beantworten
+• Vorbereitete Informationen zu hochwertigen Haushaltsgeräten weitergeben
+• Bei einfachen Fragen anhand der bereitgestellten Produktinformationen helfen
+• Interessenten freundlich durch den schriftlichen Kontakt begleiten
+• Nicht geklärte oder besondere Anliegen an mich weiterleiten
+
+Du erhältst Produktinformationen und Antwortvorgaben von mir. Du musst keine Produkte recherchieren, keine Anzeigen erstellen und keine Waren einkaufen, lagern, verpacken oder versenden. Telefonate und Kaltakquise gehören nicht zu dieser Tätigkeit.
+
+Vergütung:
+• 603 € garantierte monatliche Festvergütung auf Minijob-Basis
+• Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf, der deiner Kundenbetreuung zugeordnet ist
+• Bei langfristiger Zusammenarbeit ist perspektivisch eine Erhöhung der monatlichen Festvergütung auf bis zu 1.500 € möglich
+
+Die genaue Zuordnung von Verkäufen, Arbeitszeiten und Provisionsbedingungen wird vor Beginn gemeinsam schriftlich festgelegt.
+
+Das bieten wir:
+• 100 % Homeoffice, deutschlandweit
+• Flexible Zeiteinteilung
+• Ausschließlich schriftliche Kundenkommunikation
+• Keine Telefonate und keine Kaltakquise
+• Verständliche Einarbeitung
+• Auch für Quereinsteigerinnen geeignet
+
+Das solltest du mitbringen:
+• Mindestens 18 Jahre
+• Gute schriftliche Deutschkenntnisse
+• Freundlicher und zuverlässiger Umgang mit Menschen
+• Selbstständige und sorgfältige Arbeitsweise
+• Smartphone, Tablet oder Computer mit Internetzugang
+
+Interesse? Dann sende eine kurze Vorstellung per E-Mail an Lina.soung35@gmail.com.`
+  }
+};
+
 const replacementJob = {
   id: TARGET_JOB_ID,
   title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
@@ -94,11 +186,12 @@ export async function onRequestGet({ params }) {
   }
 
   if (id === TARGET_JOB_ID) job = { ...(job || {}), ...replacementJob };
+  if (additionalJobs[id]) job = additionalJobs[id];
   if (!job) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
 
   const base = "https://stellenradar-deutschland.pages.dev";
   const canonical = base + "/stellenangebot/" + encodeURIComponent(id);
-  const company = id === TARGET_JOB_ID ? "StellenRadar Deutschland" : String(job.company || "");
+  const company = (id === TARGET_JOB_ID || additionalJobs[id]) ? "StellenRadar Deutschland" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
   const descriptionHtml = `<p>${escapeHtml(description).replace(/\r?\n/g, "<br>")}</p>`;
@@ -171,7 +264,7 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <section class="application-box" aria-labelledby="application-heading">
   <h2 id="application-heading">Jetzt bewerben</h2>
   <p>Du hast Interesse an dieser Stelle? Dann sende deine kurze schriftliche Vorstellung direkt per E-Mail.</p>
-  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=Bewerbung%3A%20Mitarbeiterin%20Online-Verkauf%20und%20Kundenbetreuung&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20Stelle%20als%20Mitarbeiterin%20f%C3%BCr%20Online-Verkauf%20und%20Kundenbetreuung.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
+  <a class="apply-button" href="mailto:Lina.soung35@gmail.com?subject=${encodeURIComponent("Bewerbung: ")}${encodeURIComponent("${title}")}&body=Guten%20Tag%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20die%20ausgeschriebene%20Stelle.%0A%0AMeine%20kurze%20Vorstellung%3A%0A%0AName%3A%0A%0AFreundliche%20Gr%C3%BC%C3%9Fe">Per E-Mail bewerben</a>
 </section>
 <a class="back" href="/">Weitere Stellenangebote ansehen</a>
 </main>
