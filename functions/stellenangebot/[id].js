@@ -235,11 +235,12 @@ export async function onRequestGet({ params }) {
 <meta name="description" content="${escapeHtml(description.slice(0, 155))}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
-<title>${id === TARGET_JOB_ID ? title + " | StellenRadar Deutschland" : (title.length > 60 ? title.slice(0, 57).trimEnd() + "…" : title) + " | StellenRadar Deutschland"}</title>
+<title>${(title.length > 42 ? title.slice(0, 39).trimEnd() + "…" : title) + " | StellenRadar"}</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
-<script type="application/ld+json">${jsonLd}</script>\n<script src="/counter.js" defer></script>
+<script type="application/ld+json">${jsonLd}</script>
+<script src="/counter.js" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#183247;background:#f4f7fa}
 header,main,footer{max-width:900px;margin:auto;padding:22px}
@@ -259,7 +260,8 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.2;margin:18px 0 8px}
 <main>
 <span class="tag">${escapeHtml(job.work_type || "Stellenangebot")}</span>
 <h1>${escapeHtml(title)}</h1>
-<p class="meta">${escapeHtml(company)} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>\n<p id="visitor-counter" class="visitor-count" aria-live="polite">Besucher werden geladen …</p>
+<p class="meta">${escapeHtml(company)} · ${escapeHtml(job.location || "")}${posted ? " · " + new Date(posted).toLocaleDateString("de-DE") : ""}</p>
+<p id="visitor-counter" class="visitor-count" aria-live="polite">Besucher werden geladen …</p>
 <div class="description">${escapeHtml(description)}</div>
 <section class="application-box" aria-labelledby="application-heading">
   <h2 id="application-heading">Jetzt bewerben</h2>
