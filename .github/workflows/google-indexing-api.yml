@@ -41,20 +41,20 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$MANUAL_URL" ]; then
             urls="$MANUAL_URL"
           else
-            urls="$(printf '%s\n' \
+            urls="$(printf '%s\\n' \\
               'https://stellenradar-deutschland.pages.dev/stellenangebot/479ac2a0-3943-4821-9491-6dc7be0c4552')"
           fi
 
           while IFS= read -r JOB_URL; do
             [ -n "$JOB_URL" ] || continue
             response_file="$(mktemp)"
-            status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
-              --request POST \
-              --header "Authorization: Bearer $ACCESS_TOKEN" \
-              --header "Content-Type: application/json" \
-              --data "$(jq -n --arg url "$JOB_URL" '{url: $url, type: "URL_UPDATED"}')" \
+            status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \\
+              --request POST \\
+              --header "Authorization: Bearer $ACCESS_TOKEN" \\
+              --header "Content-Type: application/json" \\
+              --data "$(jq -n --arg url "$JOB_URL" '{url: $url, type: "URL_UPDATED"}')" \\
               "https://indexing.googleapis.com/v3/urlNotifications:publish")"
-            printf 'URL: %s\n' "$JOB_URL"
+            printf 'URL: %s\\n' "$JOB_URL"
             cat "$response_file"
             echo
             if [ "$status" != "200" ]; then
@@ -63,3 +63,5 @@ jobs:
             fi
           done <<< "$urls"
           echo "Google accepted the URL_UPDATED notification(s). This does not guarantee indexing."
+
+# GitHub OIDC authentication is configured above; Google must also trust this repository.
