@@ -22,6 +22,16 @@ async function getApprovedJobs() {
     // The public fallback listings below keep the homepage available if the API is offline.
   }
 
+  const knownActiveJob = {
+    id: "479ac2a0-3943-4821-9491-6dc7be0c4552",
+    title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-22T00:00:00.000Z",
+    description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten."
+  };
+  if (!apiJobs.some(job => String(job.id) === knownActiveJob.id)) apiJobs.push(knownActiveJob);
   return apiJobs;
 }
 
