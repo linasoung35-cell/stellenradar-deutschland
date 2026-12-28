@@ -1,11 +1,5 @@
 const BASE = "https://stellenradar-deutschland.pages.dev";
 const API = "https://stellenradar-api.lina-soung35.workers.dev";
-const FALLBACK_IDS = [
-  "479ac2a0-3943-4821-9491-6dc7be0c4552",
-  "6b2e9f41-7c83-4d15-9a26-3e5b8f1c7042",
-  "a8d4c271-5f39-4b62-8e10-7c9a2d6f4351"
-];
-
 const validDate = value => {
   const date = value ? new Date(value) : null;
   return date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : "";
@@ -21,11 +15,6 @@ export async function onRequestGet() {
     }
   } catch {
     // Keep known public URLs in the sitemap if the jobs API is temporarily unavailable.
-  }
-
-  const knownIds = new Set(jobs.map(job => String(job.id)));
-  for (const id of FALLBACK_IDS) {
-    if (!knownIds.has(id)) jobs.push({ id });
   }
 
   const entries = [
