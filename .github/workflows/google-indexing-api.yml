@@ -16,16 +16,18 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   notify-google:
     runs-on: ubuntu-latest
     steps:
-      - name: Create Google access token
+      - name: Authenticate with Google using GitHub OIDC
         id: auth
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
+          workload_identity_provider: projects/809458929333/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: jobkompass-indexing@jobkompass-deutschland.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/indexing
 
