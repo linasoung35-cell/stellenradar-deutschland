@@ -1,0 +1,26 @@
+name: StellenRadar SEO health check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "scripts/seo-smoke-test.mjs"
+      - ".github/workflows/seo-health-check.yml"
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-live-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check public sitemap, canonical URLs and JobPosting data
+        run: node scripts/seo-smoke-test.mjs
