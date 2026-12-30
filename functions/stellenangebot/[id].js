@@ -122,7 +122,7 @@ export async function onRequestGet({ params }) {
   const company = id === TARGET_JOB_ID ? "StellenRadar Deutschland" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
-  const metaDescription = (title + ". " + description.replace(/\\s+/g, " ").trim()).slice(0, 155);
+  const metaDescription = (title + ". " + description.replace(/\s+/g, " ").trim()).slice(0, 155);
   const descriptionHtml = description
     .split(/\n\s*\n/)
     .map(block => {
