@@ -37,6 +37,14 @@ for (const id of requiredJobIds) {
 }
 if (!jobUrls.length) fail("No job detail URLs in sitemap.");
 
+const homepageResponse = await fetch(BASE + "/", { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
+const homepageHtml = await homepageResponse.text();
+if (!homepageResponse.ok) fail(`Homepage returned HTTP ${homepageResponse.status}`);
+for (const id of requiredJobIds) {
+  const href = `/stellenangebot/${id}`;
+  if (!homepageHtml.includes(`href="${href}"`)) fail(`Homepage is missing a crawlable HTML link to ${href}`);
+}
+console.log("OK homepage: all three job pages have direct HTML links.");
 for (const url of urls) {
   const page = await fetch(url, { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
   const html = await page.text();
