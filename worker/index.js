@@ -98,11 +98,26 @@ export default {
           const { results } = await env.DB.prepare("SELECT * FROM jobs WHERE status='pending' ORDER BY created_at ASC LIMIT 200").all();
           return json({ submissions: results || [] }, 200, headers);
         }
+        if (path === "/api/admin/jobs" && request.method === "GET") {
+          const { results } = await env.DB.prepare("SELECT * FROM jobs WHERE status='approved' ORDER BY created_at DESC LIMIT 200").all();
+          return json({ jobs: results || [] }, 200, headers);
+        }
         const match = path.match(/^\/api\/admin\/jobs\/([a-f0-9-]+)$/i);
         if (match && request.method === "PATCH") {
-          const body = await request.json(), status = body.status;
-          if (!["approved", "rejected"].includes(status)) return json({ error: "Ungültiger Status." }, 400, headers);
-          const result = await env.DB.prepare("UPDATE jobs SET status=? WHERE id=? AND status='pending'").bind(status, match[1]).run();
+          const body = await request.json();
+          if (body.status !== undefined) {
+            const status = text(body.status, 20);
+            if (!["approved", "rejected"].includes(status)) return json({ error: "Ungültiger Status." }, 400, headers);
+            const result = await env.DB.prepare("UPDATE jobs SET status=? WHERE id=?").bind(status, match[1]).run();
+            return json({ ok: true, changes: result.meta?.changes || 0 }, 200, headers);
+          }
+          const title = text(body.title, 140), company = text(body.company, 140), location = text(body.location, 140);
+          const workType = text(body.work_type, 80), email = text(body.email, 254), description = text(body.description, 8000);
+          if (!title || !company || !location || !description || (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))) {
+            return json({ error: "Bitte Titel, Unternehmen, Arbeitsort und Beschreibung korrekt ausfüllen." }, 400, headers);
+          }
+          const result = await env.DB.prepare("UPDATE jobs SET title=?,company=?,location=?,work_type=?,email=?,description=? WHERE id=?")
+            .bind(title, company, location, workType, email, description, match[1]).run();
           return json({ ok: true, changes: result.meta?.changes || 0 }, 200, headers);
         }
       }
