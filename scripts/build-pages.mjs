@@ -1,0 +1,33 @@
+import { mkdir, readFile, writeFile, cp } from "node:fs/promises";
+const BASE = "https://linasoung35-cell.github.io/stellenradar-deutschland";
+const API = "https://stellenradar-api.lina-soung35.workers.dev";
+const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const jobsRes = await fetch(API + "/api/jobs");
+if (!jobsRes.ok) throw new Error("Job API failed: " + jobsRes.status);
+const data = await jobsRes.json();
+const jobs = Array.isArray(data.jobs) ? data.jobs : [];
+if (!jobs.length) throw new Error("API returned no approved jobs; refusing to publish an empty job board.");
+const root = "dist";
+await mkdir(root,{recursive:true});
+await cp("styles.css",root+"/styles.css");
+const css = await readFile("styles.css","utf8");
+const shell = (title,description,canonical,body,extra="") => `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="${esc(description.slice(0,250))}"><title>${esc(title)}</title><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="${BASE}/styles.css">${extra}</head><body><header class="site-header"><a class="brand" href="${BASE}/"><span class="brand-mark">SR</span><span>StellenRadar <strong>Deutschland</strong></span></a><a class="header-link" href="${BASE}/#jobs">Alle Stellen</a></header><main>${body}</main><footer><a class="brand footer-brand" href="${BASE}/"><span class="brand-mark">SR</span><span>StellenRadar <strong>Deutschland</strong></span></a><span>Ein unabhängiges Jobportal für ganz Deutschland.</span></footer></body></html>`;
+const cards = jobs.map(j=>`<article class="job-card"><div class="job-card-top"><span class="job-type">${esc(j.work_type||"Stellenangebot")}</span></div><h3><a class="job-title-link" href="${BASE}/stellenangebot/${encodeURIComponent(j.id)}/">${esc(j.title)}</a></h3><p class="job-company">${esc(j.company)}</p><p class="job-location">${esc(j.location)}</p><p class="job-description">${esc(j.description).slice(0,500)}</p><p><a class="job-detail-link" href="${BASE}/stellenangebot/${encodeURIComponent(j.id)}/">Stellenangebot öffnen →</a></p></article>`).join("");
+const home = `<section class="hero"><div class="hero-inner"><p class="eyebrow">DEIN JOB. DEINE MÖGLICHKEITEN.</p><h1>Finde den Job,<br><span>der zu dir passt.</span></h1><p class="hero-copy">Aktuelle Stellenangebote aus ganz Deutschland – übersichtlich an einem Ort.</p></div></section><section class="content-section" id="jobs"><div class="section-heading"><div><p class="eyebrow dark">AKTUELLE MÖGLICHKEITEN</p><h2>Finde deinen nächsten Schritt.</h2></div><span class="count">${jobs.length} Stellen</span></div><div class="job-list">${cards}</div></section>`;
+await writeFile(root+"/index.html",shell("StellenRadar Deutschland – Jobs deutschlandweit finden","Aktuelle Stellenangebote in Deutschland, Teilzeit, Minijob und Homeoffice.",BASE+"/",home));
+const sitemap=[BASE+"/",...jobs.map(j=>BASE+"/stellenangebot/"+encodeURIComponent(j.id)+"/")];
+for(const j of jobs){
+ const id=String(j.id),url=BASE+"/stellenangebot/"+encodeURIComponent(id)+"/";
+ const description=String(j.description||"");
+ const paragraphs=description.split(/\n\s*\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
+ const remote=/deutschlandweit|home.?office|remote/i.test(String(j.location)+" "+String(j.work_type));
+ const posted=new Date(j.created_at||Date.now()).toISOString();
+ const schema={"@context":"https://schema.org","@type":"JobPosting","title":j.title,"description":paragraphs,"identifier":{"@type":"PropertyValue","name":j.company,"value":id},"datePosted":posted,"hiringOrganization":{"@type":"Organization","name":j.company},"employmentType":/minijob/i.test(j.work_type||"")?"OTHER":/teilzeit/i.test(j.work_type||"")?"PART_TIME":"FULL_TIME","url":url,"directApply":true,...(remote?{"jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"@type":"Country","name":"DE"}}:{})};
+ const body=`<section class="content-section"><p class="eyebrow dark">STELLENANGEBOT</p><h1 style="font-size:clamp(30px,5vw,48px);color:#102a43">${esc(j.title)}</h1><p class="job-company">${esc(j.company)}</p><p class="job-location">${esc(j.location)} · ${esc(j.work_type)}</p><article class="job-card">${paragraphs}</article><p><a class="header-link" href="mailto:${esc(j.apply_email||"")}">Per E-Mail bewerben</a></p><p><a href="${BASE}/">← Zurück zu allen Stellen</a></p></section>`;
+ const extra='<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,"\\u003c")+'</script>';
+ const dir=root+"/stellenangebot/"+id;await mkdir(dir,{recursive:true});await writeFile(dir+"/index.html",shell(j.title,j.description,url,body,extra));
+}
+await writeFile(root+"/robots.txt","User-agent: *\nAllow: /\nSitemap: "+BASE+"/sitemap.xml\n");
+await writeFile(root+"/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemap.map(u=>"<url><loc>"+u+"</loc></url>").join("")+"</urlset>");
+await writeFile(root+"/.nojekyll","");
+console.log("Built "+jobs.length+" static job pages and sitemap.");
