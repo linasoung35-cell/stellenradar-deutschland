@@ -22,16 +22,38 @@ async function getApprovedJobs() {
     // The public fallback listings below keep the homepage available if the API is offline.
   }
 
-  const knownActiveJob = {
-    id: "479ac2a0-3943-4821-9491-6dc7be0c4552",
-    title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
-    company: "StellenRadar Deutschland",
-    location: "Deutschlandweit · 100 % Homeoffice",
-    work_type: "Minijob",
-    created_at: "2026-12-22T00:00:00.000Z",
-    description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten."
-  };
-  if (!apiJobs.some(job => String(job.id) === knownActiveJob.id)) apiJobs.push(knownActiveJob);
+  const knownActiveJobs = [
+    {
+      id: "479ac2a0-3943-4821-9491-6dc7be0c4552",
+      title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
+      company: "StellenRadar Deutschland",
+      location: "Deutschlandweit · 100 % Homeoffice",
+      work_type: "Minijob",
+      created_at: "2026-12-22T00:00:00.000Z",
+      description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten."
+    },
+    {
+      id: "1af9c40d-4dce-40e5-94dd-a490c98ed6a2",
+      title: "Mitarbeiterin im Online-Verkauf und Kundenservice (m/w/d) – Homeoffice",
+      company: "StellenRadar Deutschland",
+      location: "Deutschlandweit · 100 % Homeoffice",
+      work_type: "Minijob",
+      created_at: "2026-12-30T00:00:00.000Z",
+      description: "Vorbereitete Verkaufsanzeigen auf Online-Marktplätzen veröffentlichen und schriftliche Kundenanfragen zuverlässig beantworten."
+    },
+    {
+      id: "acbd7983-222b-433b-8630-ad162f4d00b7",
+      title: "Mitarbeiterin für digitale Verkaufsbetreuung (m/w/d) – Homeoffice",
+      company: "StellenRadar Deutschland",
+      location: "Deutschlandweit · 100 % Homeoffice",
+      work_type: "Minijob",
+      created_at: "2026-12-30T00:00:00.000Z",
+      description: "Digitale Verkaufsanzeigen betreuen und Interessenten schriftlich durch den Kaufprozess begleiten."
+    }
+  ];
+  for (const knownJob of knownActiveJobs) {
+    if (!apiJobs.some(job => String(job.id) === knownJob.id)) apiJobs.push(knownJob);
+  }
   return apiJobs;
 }
 
