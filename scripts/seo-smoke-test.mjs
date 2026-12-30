@@ -1,12 +1,29 @@
 const BASE = "https://stellenradar-deutschland.pages.dev";
 const SITEMAP = BASE + "/sitemap.xml";
+const ROBOTS = BASE + "/robots.txt";
 
 const fail = message => { console.error("FAIL:", message); process.exitCode = 1; };
-const response = await fetch(SITEMAP, { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
-if (!response.ok) throw new Error(`Sitemap returned HTTP ${response.status}`);
-const xml = await response.text();
+const request = async (url, label) => {
+  const response = await fetch(url, { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
+  if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
+  return response;
+};
+
+const robotsResponse = await request(ROBOTS, "robots.txt");
+const robots = await robotsResponse.text();
+if (!/^User-agent:\s*\*/im.test(robots)) fail("robots.txt has no wildcard crawler rule.");
+if (!/^Allow:\s*\//im.test(robots)) fail("robots.txt does not allow crawling.");
+if (!robots.includes("Sitemap: " + SITEMAP)) fail("robots.txt does not point to the canonical sitemap.");
+console.log("OK robots.txt: crawling allowed and sitemap declared.");
+
+const sitemapResponse = await request(SITEMAP, "Sitemap");
+const xml = await sitemapResponse.text();
+if (!/application\/xml|text\/xml/i.test(sitemapResponse.headers.get("content-type") || "")) fail("Sitemap has an unexpected content type.");
+if (!xml.includes("<urlset")) fail("Sitemap is not a URL set.");
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 if (!urls.includes(BASE + "/")) fail("Homepage missing from sitemap.");
+if (new Set(urls).size !== urls.length) fail("Sitemap contains duplicate URLs.");
+if (urls.some(url => !url.startsWith(BASE + "/"))) fail("Sitemap contains a URL outside the canonical host.");
 const jobUrls = urls.filter(url => url.includes("/stellenangebot/"));
 console.log(`Sitemap: ${urls.length} URLs, ${jobUrls.length} job detail pages.`);
 if (!jobUrls.length) fail("No job detail URLs in sitemap.");
@@ -15,7 +32,8 @@ for (const url of urls) {
   const page = await fetch(url, { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
   const html = await page.text();
   if (!page.ok) { fail(`${url} returned HTTP ${page.status}`); continue; }
-  if (/noindex/i.test(html.match(/<meta[^>]+name=["']robots["'][^>]+>/i)?.[0] || "")) fail(`${url} is marked noindex`);
+  const robotsMeta = html.match(/<meta[^>]+name=["']robots["'][^>]*>/i)?.[0] || "";
+  if (/noindex/i.test(robotsMeta)) fail(`${url} is marked noindex`);
   const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)/i)?.[1];
   if (!canonical || canonical.replace(/\/$/, "") !== url.replace(/\/$/, "")) fail(`${url} has missing or mismatched canonical: ${canonical || "none"}`);
   if (url.includes("/stellenangebot/")) {
@@ -29,6 +47,7 @@ for (const url of urls) {
       }
       if (!data.hiringOrganization?.name) fail(`${url} missing hiringOrganization.name`);
       if (data.jobLocationType === "TELECOMMUTE" && !data.applicantLocationRequirements) fail(`${url} remote job missing applicantLocationRequirements`);
+      if (data.url !== url) fail(`${url} JobPosting url does not match the page URL`);
       console.log(`OK JobPosting: ${data.title}`);
     } catch (error) { fail(`${url} invalid JSON-LD: ${error.message}`); }
   } else console.log("OK homepage:", url);
