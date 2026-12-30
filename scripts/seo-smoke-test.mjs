@@ -22,6 +22,7 @@ if (!/application\/xml|text\/xml/i.test(sitemapResponse.headers.get("content-typ
 if (!xml.includes("<urlset")) fail("Sitemap is not a URL set.");
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 if (!urls.includes(BASE + "/")) fail("Homepage missing from sitemap.");
+if (!urls.includes(BASE + "/stellenangebote")) fail("Job listings directory missing from sitemap.");
 if (new Set(urls).size !== urls.length) fail("Sitemap contains duplicate URLs.");
 if (urls.some(url => !url.startsWith(BASE + "/"))) fail("Sitemap contains a URL outside the canonical host.");
 const jobUrls = urls.filter(url => url.includes("/stellenangebot/"));
@@ -45,6 +46,15 @@ for (const id of requiredJobIds) {
   if (!homepageHtml.includes(`href="${href}"`)) fail(`Homepage is missing a crawlable HTML link to ${href}`);
 }
 console.log("OK homepage: all three job pages have direct HTML links.");
+
+const directoryResponse = await fetch(BASE + "/stellenangebote", { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
+const directoryHtml = await directoryResponse.text();
+if (!directoryResponse.ok) fail(`Job listings directory returned HTTP ${directoryResponse.status}`);
+for (const id of requiredJobIds) {
+  const href = `/stellenangebot/${id}`;
+  if (!directoryHtml.includes(`href="${href}"`)) fail(`Job listings directory is missing a direct link to ${href}`);
+}
+console.log("OK job listings directory: all three job pages are directly linked.");
 for (const url of urls) {
   const page = await fetch(url, { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
   const html = await page.text();
