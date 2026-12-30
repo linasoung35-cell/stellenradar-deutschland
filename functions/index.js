@@ -110,7 +110,7 @@ export async function onRequestGet() {
           <label><span>Wo möchtest du arbeiten?</span><input id="location" type="search" placeholder="Ort oder deutschlandweit"></label>
           <button type="submit">Jobs suchen <span aria-hidden="true">→</span></button>
         </form>
-        <p class="search-hint">Deutschlandweit · Verschiedene Branchen · Neue Chancen</p>
+        <p class="search-hint">Deutschlandweit · Verschiedene Branchen · Neue Chancen · <a href="/stellenangebote" style="color:#b9d1df;text-decoration:underline">Alle Stellenangebote ansehen →</a></p>
       </div>
     </section>
     <section class="content-section" id="jobs">
