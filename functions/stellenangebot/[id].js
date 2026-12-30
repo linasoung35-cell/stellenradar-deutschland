@@ -122,6 +122,7 @@ export async function onRequestGet({ params }) {
   const company = id === TARGET_JOB_ID ? "StellenRadar Deutschland" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
+  const metaDescription = (title + ". " + description.replace(/\\s+/g, " ").trim()).slice(0, 155);
   const descriptionHtml = description
     .split(/\n\s*\n/)
     .map(block => {
@@ -175,13 +176,13 @@ export async function onRequestGet({ params }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${escapeHtml(description.slice(0, 155))}">
+<meta name="description" content="${escapeHtml(metaDescription)}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
 <title>${(title.length > 42 ? title.slice(0, 39).trimEnd() + "…" : title) + " | StellenRadar"}</title>
 <meta property="og:type" content="article">
 <meta property="og:title" content="${escapeHtml(title)}">
-<meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
+<meta property="og:description" content="${escapeHtml(metaDescription)}">
 <script type="application/ld+json">${jsonLd}</script>
 <script src="/counter.js" defer></script>
 <style>
