@@ -29,6 +29,7 @@ export async function onRequestGet() {
 
   const entries = [
     "<url><loc>" + BASE + "/</loc></url>",
+    "<url><loc>" + BASE + "/stellenangebote</loc></url>",
     ...jobs.map(job => {
       const loc = BASE + "/stellenangebot/" + encodeURIComponent(String(job.id));
       const lastmod = validDate(job.updated_at || job.created_at);
