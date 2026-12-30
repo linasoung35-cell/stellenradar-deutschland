@@ -90,8 +90,8 @@ $("#admin-login").addEventListener("submit", async event => {
     const response = await fetch(API + "/api/admin/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Anmeldung fehlgeschlagen.");
-    adminToken = data.token; feedback.textContent = "Angemeldet. Offene Anzeigen werden geladen.";
-    await loadSubmissions();
+    adminToken = data.token; feedback.textContent = "Angemeldet. Anzeigen werden geladen.";
+    await refreshAdmin();
   } catch (error) { feedback.textContent = error.message; }
 });
 async function loadSubmissions() {
@@ -100,15 +100,76 @@ async function loadSubmissions() {
   if (!response.ok) { $("#admin-feedback").textContent = data.error || "Fehler beim Laden."; return; }
   $("#admin-submissions").innerHTML = (data.submissions || []).map(job => `
     <article class="admin-card"><h4>${escapeHtml(job.title)}</h4><p>${escapeHtml(job.company)} · ${escapeHtml(job.location)}</p><p>${escapeHtml(job.description)}</p>
-    <div class="admin-actions"><button data-id="${escapeHtml(job.id)}" data-status="approved">Freigeben</button><button class="secondary" data-id="${escapeHtml(job.id)}" data-status="rejected">Ablehnen</button></div></article>`).join("") || "<p>Keine offenen Anzeigen.</p>";
+    <div class="admin-actions"><button data-id="${escapeHtml(job.id)}" data-status="approved">Freigeben</button><button class="secondary" data-id="${escapeHtml(job.id)}" data-status="rejected">Ablehnen</button><button class="secondary" data-edit="${escapeHtml(job.id)}">Bearbeiten</button></div></article>`).join("") || "<p>Keine offenen Anzeigen.</p>";
 }
-$("#admin-submissions").addEventListener("click", async event => {
-  const button = event.target.closest("button[data-id]"); if (!button) return;
+async function loadApproved() {
+  const response = await fetch(API + "/api/admin/jobs", {headers:{Authorization:"Bearer " + adminToken}});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Veröffentlichte Anzeigen konnten nicht geladen werden.");
+  $("#admin-approved").innerHTML = (data.jobs || []).map(job => `
+    <article class="admin-card"><h4>${escapeHtml(job.title)}</h4><p>${escapeHtml(job.company)} · ${escapeHtml(job.location)}</p>
+    <div class="admin-actions"><button data-edit="${escapeHtml(job.id)}">Bearbeiten</button><button class="secondary" data-id="${escapeHtml(job.id)}" data-status="rejected">Deaktivieren</button></div>
+    <form class="admin-edit-form" data-form-id="${escapeHtml(job.id)}" hidden>
+      <label>Titel<input name="title" maxlength="140" required value="${escapeHtml(job.title)}"></label>
+      <label>Unternehmen<input name="company" maxlength="140" required value="${escapeHtml(job.company)}"></label>
+      <label>Arbeitsort<input name="location" maxlength="140" required value="${escapeHtml(job.location)}"></label>
+      <label>Arbeitsmodell<input name="work_type" maxlength="80" value="${escapeHtml(job.work_type || "")}"></label>
+      <label>Kontakt-E-Mail<input name="email" type="email" maxlength="254" value="${escapeHtml(job.email || "")}"></label>
+      <label>Beschreibung<textarea name="description" rows="9" maxlength="8000" required>${escapeHtml(job.description)}</textarea></label>
+      <button type="submit">Änderungen speichern</button><button type="button" class="secondary" data-cancel="${escapeHtml(job.id)}">Abbrechen</button>
+    </form></article>`).join("") || "<p>Keine veröffentlichten Anzeigen.</p>";
+}
+async function refreshAdmin() {
+  $("#admin-feedback").textContent = "Verwaltung wird aktualisiert …";
+  try { await Promise.all([loadSubmissions(), loadApproved()]); $("#admin-feedback").textContent = "Anzeigen wurden aktualisiert."; }
+  catch (error) { $("#admin-feedback").textContent = error.message; }
+}
+$("#admin-refresh").addEventListener("click", refreshAdmin);
+$("#refresh-jobs")?.addEventListener("click", async () => {
+  const button = $("#refresh-jobs"); button.disabled = true; button.textContent = "Wird aktualisiert …";
+  await loadJobs(); button.disabled = false; button.textContent = "Aktualisieren";
+});
+
+async function handleAdminClick(event) {
+  const edit = event.target.closest("button[data-edit]");
+  if (edit) {
+    const id = edit.dataset.edit;
+    const form = document.querySelector('[data-form-id="' + CSS.escape(id) + '"]');
+    if (form) form.hidden = !form.hidden;
+    return;
+  }
+  const cancel = event.target.closest("button[data-cancel]");
+  if (cancel) {
+    const form = document.querySelector('[data-form-id="' + CSS.escape(cancel.dataset.cancel) + '"]');
+    if (form) form.hidden = true;
+    return;
+  }
+  const button = event.target.closest("button[data-id][data-status]");
+  if (!button) return;
   button.disabled = true;
   try {
     const response = await fetch(API + "/api/admin/jobs/" + encodeURIComponent(button.dataset.id), {method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer " + adminToken},body:JSON.stringify({status:button.dataset.status})});
-    if (!response.ok) throw new Error("Status konnte nicht geändert werden.");
-    await loadSubmissions();
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Status konnte nicht geändert werden.");
+    await refreshAdmin(); await loadJobs();
   } catch (error) { $("#admin-feedback").textContent = error.message; button.disabled = false; }
-});
+}
+$("#admin-submissions").addEventListener("click", handleAdminClick);
+$("#admin-approved").addEventListener("click", handleAdminClick);
+async function handleEditSubmit(event) {
+  const form = event.target.closest(".admin-edit-form");
+  if (!form) return;
+  event.preventDefault();
+  const id = form.dataset.formId;
+  const submit = form.querySelector('button[type="submit"]'); submit.disabled = true;
+  try {
+    const body = Object.fromEntries(new FormData(form).entries());
+    const response = await fetch(API + "/api/admin/jobs/" + encodeURIComponent(id), {method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer " + adminToken},body:JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Änderungen konnten nicht gespeichert werden.");
+    $("#admin-feedback").textContent = "Änderungen wurden gespeichert.";
+    await refreshAdmin(); await loadJobs();
+  } catch (error) { $("#admin-feedback").textContent = error.message; submit.disabled = false; }
+}
+$("#admin-approved").addEventListener("submit", handleEditSubmit);
 loadJobs();
