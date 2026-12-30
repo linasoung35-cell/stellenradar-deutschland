@@ -32,18 +32,14 @@ async function loadJobs() {
     const response = await fetch(API + "/api/jobs");
     if (!response.ok) throw new Error("API nicht erreichbar");
     const data = await response.json();
-    allJobs = (Array.isArray(data.jobs) ? data.jobs : []).map(job =>
-      String(job.id) === "479ac2a0-3943-4821-9491-6dc7be0c4552"
-        ? {
-            ...job,
-            title: "Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",
-            company: "StellenRadar Deutschland",
-            location: "Deutschlandweit · 100 % Homeoffice",
-            work_type: "Minijob",
-            description: "Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Alle Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."
-          }
-        : job
-    );
+    allJobs = (Array.isArray(data.jobs) ? data.jobs : []).map(job => {
+      const updated = {
+        "1af9c40d-4dce-40e5-94dd-a490c98ed6a2": {title:"Mitarbeiterin im Online-Verkauf und Kundenservice (m/w/d) – Homeoffice",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",description:"603 € monatlich garantiert plus 10 % Provision. Vorbereitete Anzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Keine Telefonate; Texte, Fotos, Preise und Produktinformationen werden bereitgestellt."},
+        "acbd7983-222b-433b-8630-ad162f4d00b7": {title:"Mitarbeiterin für digitale Verkaufsbetreuung (m/w/d) – Homeoffice",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",description:"603 € monatlich garantiert plus 10 % Provision. Vorbereitete Anzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Keine Telefonate; Texte, Fotos, Preise und Produktinformationen werden bereitgestellt."},
+        "479ac2a0-3943-4821-9491-6dc7be0c4552": {title:"Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",description:"Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Alle Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."}
+      }[String(job.id)];
+      return updated ? {...job,...updated} : job;
+    });
     const fallbackJobs = [
       {id:"479ac2a0-3943-4821-9491-6dc7be0c4552",title:"Mitarbeiterin für Online-Verkauf und Kundenbetreuung (Minijob im Homeoffice)",company:"StellenRadar Deutschland",location:"Deutschlandweit · 100 % Homeoffice",work_type:"Minijob",created_at:"2026-12-22T00:00:00.000Z",description:"Vorbereitete Verkaufsanzeigen veröffentlichen und schriftliche Kundenanfragen beantworten. Alle Texte, Fotos, Preise und Produktinformationen werden bereitgestellt. 603 € monatlich garantiert plus 10 % Provision pro erfolgreichem Verkauf."}
     ];
