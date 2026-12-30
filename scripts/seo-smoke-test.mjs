@@ -41,6 +41,7 @@ if (!jobUrls.length) fail("No job detail URLs in sitemap.");
 const homepageResponse = await fetch(BASE + "/", { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
 const homepageHtml = await homepageResponse.text();
 if (!homepageResponse.ok) fail(`Homepage returned HTTP ${homepageResponse.status}`);
+if (!homepageHtml.includes('href="/stellenangebote"')) fail("Homepage is missing a crawlable link to the all-jobs overview.");
 for (const id of requiredJobIds) {
   const href = `/stellenangebot/${id}`;
   if (!homepageHtml.includes(`href="${href}"`)) fail(`Homepage is missing a crawlable HTML link to ${href}`);
