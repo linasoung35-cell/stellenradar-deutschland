@@ -17,9 +17,14 @@ export async function onRequestGet() {
     // Keep known public URLs in the sitemap if the jobs API is temporarily unavailable.
   }
 
-  const knownActiveId = "479ac2a0-3943-4821-9491-6dc7be0c4552";
-  if (!jobs.some(job => String(job.id) === knownActiveId)) {
-    jobs.push({ id: knownActiveId, created_at: "2026-12-22T00:00:00.000Z" });
+  const knownJobs = [
+    { id: "479ac2a0-3943-4821-9491-6dc7be0c4552", created_at: "2026-12-22T00:00:00.000Z" },
+    { id: "1af9c40d-4dce-40e5-94dd-a490c98ed6a2", created_at: "2026-12-30T00:00:00.000Z" },
+    { id: "acbd7983-222b-433b-8630-ad162f4d00b7", created_at: "2026-12-30T00:00:00.000Z" }
+  ];
+  for (const knownJob of knownJobs) {
+    const existing = jobs.find(job => String(job.id) === knownJob.id);
+    if (!existing) jobs.push(knownJob);
   }
 
   const entries = [
