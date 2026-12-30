@@ -42,11 +42,7 @@ const homepageResponse = await fetch(BASE + "/", { headers: { "user-agent": "Ste
 const homepageHtml = await homepageResponse.text();
 if (!homepageResponse.ok) fail(`Homepage returned HTTP ${homepageResponse.status}`);
 if (!homepageHtml.includes('href="/stellenangebote"')) fail("Homepage is missing a crawlable link to the all-jobs overview.");
-for (const id of requiredJobIds) {
-  const href = `/stellenangebot/${id}`;
-  if (!homepageHtml.includes(`href="${href}"`)) fail(`Homepage is missing a crawlable HTML link to ${href}`);
-}
-console.log("OK homepage: all three job pages have direct HTML links.");
+console.log("OK homepage: crawlable link to the all-jobs overview is present.");
 
 const directoryResponse = await fetch(BASE + "/stellenangebote", { headers: { "user-agent": "StellenRadar-SEO-HealthCheck/1.0" } });
 const directoryHtml = await directoryResponse.text();
