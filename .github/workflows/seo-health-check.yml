@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
     paths:
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "counter.js"
+      - "robots.txt"
       - "functions/**"
       - "scripts/seo-smoke-test.mjs"
       - ".github/workflows/seo-health-check.yml"
