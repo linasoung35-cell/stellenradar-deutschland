@@ -44,7 +44,7 @@ export async function onRequestGet() {
     status: 200,
     headers: {
       "content-type": "application/xml; charset=utf-8",
-      "cache-control": "public, max-age=300",
+      "cache-control": "no-store, max-age=0, must-revalidate",
       "x-content-type-options": "nosniff"
     }
   });
