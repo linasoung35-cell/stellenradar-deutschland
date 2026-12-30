@@ -122,7 +122,14 @@ export async function onRequestGet({ params }) {
   const company = id === TARGET_JOB_ID ? "StellenRadar Deutschland" : String(job.company || "");
   const title = String(job.title || "Stellenangebot");
   const description = String(job.description || "");
-  const descriptionHtml = `<p>${escapeHtml(description).replace(/\r?\n/g, "<br>")}</p>`;
+  const descriptionHtml = description
+    .split(/\n\s*\n/)
+    .map(block => {
+      const safe = escapeHtml(block.trim()).replace(/\r?\n/g, "<br>");
+      return safe ? `<p>${safe}</p>` : "";
+    })
+    .join("");
+  const salaryMatch = description.match(/(603)\s*€[^\n]*(?:monatlich|monatliche)/i);
   const posted = safeDate(job.created_at);
   const remote = /deutschlandweit|home.?office|remote/i.test(String(job.location || "") + " " + String(job.work_type || ""));
   const employment = /vollzeit/i.test(job.work_type || "") ? "FULL_TIME"
@@ -139,6 +146,14 @@ export async function onRequestGet({ params }) {
     ...(posted ? { "datePosted": posted } : {}),
     "hiringOrganization": { "@type": "Organization", "name": company || "Arbeitgeber" },
     "url": canonical,
+    "directApply": true,
+    ...(salaryMatch ? {
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "EUR",
+        "value": { "@type": "QuantitativeValue", "value": Number(salaryMatch[1]), "unitText": "MONTH" }
+      }
+    } : {}),
     ...(employment ? { "employmentType": employment } : {}),
     ...(remote ? {
       "jobLocationType": "TELECOMMUTE",
@@ -164,7 +179,7 @@ export async function onRequestGet({ params }) {
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonical}">
 <title>${(title.length > 42 ? title.slice(0, 39).trimEnd() + "…" : title) + " | StellenRadar"}</title>
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description.slice(0, 200))}">
 <script type="application/ld+json">${jsonLd}</script>
