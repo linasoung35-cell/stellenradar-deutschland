@@ -78,6 +78,26 @@ Herzliche Grüße
 Lina`
 };
 
+
+const updatedJobs = {
+  "1af9c40d-4dce-40e5-94dd-a490c98ed6a2": {
+    title: "Mitarbeiterin im Online-Verkauf und Kundenservice (m/w/d) – Homeoffice",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-30T00:00:00.000Z",
+    description: "100 % Homeoffice | Deutschlandweit | Minijob | Flexible Zeiteinteilung\n\nFür mein bestehendes Einzelhandels- und Online-Geschäft im Bereich hochwertiger Premium-Haushaltsgeräte suche ich zuverlässige Unterstützung beim Online-Verkauf und bei der schriftlichen Kundenbetreuung. Das Geschäft verfügt über eine Community mit fast 60.000 Followern.\n\nDeine Aufgaben:\n• Vorbereitete Verkaufsanzeigen auf Online-Marktplätzen veröffentlichen\n• Schriftliche Nachrichten von Interessenten lesen und beantworten\n• Einfache Fragen zu Produkten anhand der bereitgestellten Informationen beantworten\n• Interessenten freundlich durch den Kaufprozess begleiten\n• Neue Nachrichten regelmäßig und zuverlässig bearbeiten\n\nDu erhältst alle Texte, Produktfotos, Preise und Produktinformationen fertig vorbereitet. Du musst keine eigenen Anzeigen erstellen und keine Produkte recherchieren.\n\nKeine Telefonate, keine Kaltakquise und keine persönlichen Verkaufsgespräche. Einkauf, Lagerung, Verpackung, Versand und Logistik übernehme ich selbst.\n\nDeine Vergütung:\n• 603 € garantierte monatliche Festvergütung auf Minijob-Basis\n• Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf\n• Die genauen Arbeitszeiten und Provisionsbedingungen werden vor Beginn schriftlich vereinbart.\n\nDas bieten wir:\n• 100 % Homeoffice – deutschlandweit\n• Flexible Zeiteinteilung\n• Ausschließlich schriftliche Kundenkommunikation\n• Keine eigenen Investitionskosten\n• Einarbeitung und Vorlagen werden bereitgestellt\n• Auch für Quereinsteigerinnen geeignet\n\nDas solltest du mitbringen:\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Freundlichkeit, Zuverlässigkeit und sorgfältige Arbeitsweise\n• Smartphone, Tablet oder Computer mit Internetzugang\n• Freude an schriftlicher Kommunikation\n\nInteresse? Dann freue ich mich auf deine kurze schriftliche Vorstellung per E-Mail."
+  },
+  "acbd7983-222b-433b-8630-ad162f4d00b7": {
+    title: "Mitarbeiterin für digitale Verkaufsbetreuung (m/w/d) – Homeoffice",
+    company: "StellenRadar Deutschland",
+    location: "Deutschlandweit · 100 % Homeoffice",
+    work_type: "Minijob",
+    created_at: "2026-12-30T00:00:00.000Z",
+    description: "100 % Homeoffice | Deutschlandweit | Minijob | Flexible Zeiteinteilung\n\nFür mein bestehendes Einzelhandels- und Online-Geschäft im Bereich hochwertiger Premium-Haushaltsgeräte suche ich zuverlässige Unterstützung beim Online-Verkauf und bei der schriftlichen Kundenbetreuung. Das Geschäft verfügt über eine Community mit fast 60.000 Followern.\n\nDeine Aufgaben:\n• Vorbereitete Verkaufsanzeigen auf Online-Marktplätzen veröffentlichen\n• Schriftliche Nachrichten von Interessenten lesen und beantworten\n• Einfache Fragen zu Produkten anhand der bereitgestellten Informationen beantworten\n• Interessenten freundlich durch den Kaufprozess begleiten\n• Neue Nachrichten regelmäßig und zuverlässig bearbeiten\n\nDu erhältst alle Texte, Produktfotos, Preise und Produktinformationen fertig vorbereitet. Du musst keine eigenen Anzeigen erstellen und keine Produkte recherchieren.\n\nKeine Telefonate, keine Kaltakquise und keine persönlichen Verkaufsgespräche. Einkauf, Lagerung, Verpackung, Versand und Logistik übernehme ich selbst.\n\nDeine Vergütung:\n• 603 € garantierte monatliche Festvergütung auf Minijob-Basis\n• Zusätzlich 10 % Provision für jeden erfolgreich abgeschlossenen Verkauf\n• Die genauen Arbeitszeiten und Provisionsbedingungen werden vor Beginn schriftlich vereinbart.\n\nDas bieten wir:\n• 100 % Homeoffice – deutschlandweit\n• Flexible Zeiteinteilung\n• Ausschließlich schriftliche Kundenkommunikation\n• Keine eigenen Investitionskosten\n• Einarbeitung und Vorlagen werden bereitgestellt\n• Auch für Quereinsteigerinnen geeignet\n\nDas solltest du mitbringen:\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Freundlichkeit, Zuverlässigkeit und sorgfältige Arbeitsweise\n• Smartphone, Tablet oder Computer mit Internetzugang\n• Freude an schriftlicher Kommunikation\n\nInteresse? Dann freue ich mich auf deine kurze schriftliche Vorstellung per E-Mail."
+  }
+};
+
 export async function onRequestGet({ params }) {
   const id = String(params.id || "");
   if (!/^[a-f0-9-]{20,40}$/i.test(id)) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
@@ -94,6 +114,7 @@ export async function onRequestGet({ params }) {
   }
 
   if (id === TARGET_JOB_ID) job = { ...(job || {}), ...replacementJob };
+  if (updatedJobs[id]) job = { ...(job || {}), ...updatedJobs[id] };
   if (!job) return new Response("Stellenangebot nicht gefunden.", { status: 404 });
 
   const base = "https://stellenradar-deutschland.pages.dev";
