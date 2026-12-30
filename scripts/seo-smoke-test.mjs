@@ -26,6 +26,15 @@ if (new Set(urls).size !== urls.length) fail("Sitemap contains duplicate URLs.")
 if (urls.some(url => !url.startsWith(BASE + "/"))) fail("Sitemap contains a URL outside the canonical host.");
 const jobUrls = urls.filter(url => url.includes("/stellenangebot/"));
 console.log(`Sitemap: ${urls.length} URLs, ${jobUrls.length} job detail pages.`);
+const requiredJobIds = [
+  "479ac2a0-3943-4821-9491-6dc7be0c4552",
+  "1af9c40d-4dce-40e5-94dd-a490c98ed6a2",
+  "acbd7983-222b-433b-8630-ad162f4d00b7"
+];
+for (const id of requiredJobIds) {
+  const expectedUrl = `${BASE}/stellenangebot/${id}`;
+  if (!urls.includes(expectedUrl)) fail(`Required job URL missing from sitemap: ${expectedUrl}`);
+}
 if (!jobUrls.length) fail("No job detail URLs in sitemap.");
 
 for (const url of urls) {
